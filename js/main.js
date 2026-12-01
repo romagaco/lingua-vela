@@ -4,7 +4,7 @@
  * Default Language: Spanish (es), with instant full switch to English (en).
  */
 
-const STORAGE_THEME_KEY = "linguavela-theme";
+const STORAGE_THEME_KEY = "linguavela-theme-holiday-2026";
 const STORAGE_LANG_KEY = "linguavela-lang";
 const STORAGE_PROGRESS_KEY = "linguavela-progress";
 const STORAGE_AVATAR_KEY = "linguavela-avatar";
@@ -268,6 +268,7 @@ const UI_TEXT = {
     themeLight: "Brisa",
     themeDark: "Océano",
     themeContrast: "Contraste",
+    themeChristmas: "Navidad",
     /* Port (index.html) — New User, No Login/Progress */
     heroTaglineBadge: "De Terrícola a Capitán • Tu travesía en el inglés",
     heroHelloNewUser: "¡Hola, ",
@@ -503,6 +504,7 @@ const UI_TEXT = {
     themeLight: "Breeze",
     themeDark: "Ocean",
     themeContrast: "Contrast",
+    themeChristmas: "Christmas",
     /* Port (index.html) — New User, No Login/Progress */
     heroTaglineBadge: "From Landlubber to Captain • Your journey in English",
     heroHelloNewUser: "Hello, ",
@@ -3631,13 +3633,67 @@ function announceToScreenReader(message) {
 }
 
 /* ==========================================================================
-   Theme Management (Light / Dark / High Contrast)
+   Theme Management (Christmas Seasonal / Light / Dark / High Contrast)
    ========================================================================== */
 
-const THEMES = ["light", "dark", "contrast"];
+const THEMES = ["christmas", "light", "dark", "contrast"];
+
+function ensureChristmasThemeIcon(toggleBtn) {
+  if (!toggleBtn || typeof toggleBtn.querySelector !== "function") return;
+  if (toggleBtn.querySelector(".icon-christmas")) return;
+
+  const labelEl = toggleBtn.querySelector("#theme-label");
+  const svgMarkup =
+    '<svg class="theme-icon icon-christmas" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 5 11 9 11 4 18 20 18 15 11 19 11 12 2"></polygon><line x1="12" y1="18" x2="12" y2="22"></line></svg>';
+
+  if (labelEl && typeof labelEl.insertAdjacentHTML === "function") {
+    labelEl.insertAdjacentHTML("beforebegin", svgMarkup);
+  }
+}
+
+function syncHolidaySnow(isActive) {
+  const existing = document.getElementById("holiday-snow-layer");
+  if (!isActive) {
+    if (existing && typeof existing.remove === "function") {
+      existing.remove();
+    }
+    return;
+  }
+
+  if (existing || !document.body || typeof document.createElement !== "function") {
+    return;
+  }
+
+  const layer = document.createElement("div");
+  layer.id = "holiday-snow-layer";
+  layer.setAttribute("aria-hidden", "true");
+
+  const flakeCount = 24;
+  for (let i = 0; i < flakeCount; i++) {
+    const flake = document.createElement("span");
+    flake.className = "holiday-snowflake";
+    const leftPct = ((i * 4.2 + (i % 3) * 1.3) % 98).toFixed(1);
+    const sizeRem = (0.55 + (i % 4) * 0.16).toFixed(2);
+    const opacity = (0.25 + (i % 4) * 0.08).toFixed(2);
+    const durSec = (11 + (i % 6) * 2.1).toFixed(1);
+    const delaySec = (-((i * 1.35) % 14)).toFixed(2);
+    const swayPx = (i % 2 === 0 ? 1 : -1) * (12 + (i % 5) * 4);
+
+    flake.textContent = i % 3 === 0 ? "❄" : "•";
+    flake.style.left = `${leftPct}%`;
+    flake.style.fontSize = `${sizeRem}rem`;
+    flake.style.opacity = opacity;
+    flake.style.setProperty("--snow-dur", `${durSec}s`);
+    flake.style.setProperty("--snow-delay", `${delaySec}s`);
+    flake.style.setProperty("--snow-sway", `${swayPx}px`);
+    layer.appendChild(flake);
+  }
+
+  document.body.appendChild(layer);
+}
 
 function applyTheme(themeId, announce = false) {
-  const validTheme = THEMES.includes(themeId) ? themeId : "light";
+  const validTheme = THEMES.includes(themeId) ? themeId : "christmas";
   document.documentElement.setAttribute("data-theme", validTheme);
 
   const toggleBtn = document.getElementById("theme-toggle-btn");
@@ -3645,22 +3701,34 @@ function applyTheme(themeId, announce = false) {
   const dict = UI_TEXT[currentLang] || UI_TEXT.es;
 
   const labelMap = {
+    christmas: dict.themeChristmas,
     light: dict.themeLight,
     dark: dict.themeDark,
     contrast: dict.themeContrast,
   };
 
+  if (toggleBtn) {
+    ensureChristmasThemeIcon(toggleBtn);
+  }
+
   if (themeLabel) {
     themeLabel.textContent = labelMap[validTheme];
   }
 
+  syncHolidaySnow(validTheme === "christmas");
+
   if (toggleBtn) {
-    toggleBtn.setAttribute("aria-pressed", String(validTheme !== "light"));
+    const titleText =
+      currentLang === "es"
+        ? "Cambiar tema (Navidad / Brisa / Océano Oscuro / Alto Contraste)"
+        : "Switch theme (Christmas / Breeze / Dark Ocean / High Contrast)";
+    toggleBtn.setAttribute("title", titleText);
+    toggleBtn.setAttribute("aria-pressed", String(validTheme !== "christmas"));
     toggleBtn.setAttribute(
       "aria-label",
       currentLang === "es"
-        ? `Cambiar tema de color para accesibilidad. Tema actual: ${labelMap[validTheme]}`
-        : `Change color theme for accessibility. Current theme: ${labelMap[validTheme]}`
+        ? `Cambiar tema de color (Navidad / Brisa / Océano / Contraste). Tema actual: ${labelMap[validTheme]}`
+        : `Change color theme (Christmas / Breeze / Ocean / Contrast). Current theme: ${labelMap[validTheme]}`
     );
   }
 
@@ -3695,14 +3763,14 @@ function initTheme() {
   ) {
     applyTheme("contrast", false);
   } else {
-    applyTheme("light", false);
+    applyTheme("christmas", false);
   }
 
   const toggleBtn = document.getElementById("theme-toggle-btn");
   if (toggleBtn) {
     toggleBtn.addEventListener("click", () => {
       const current =
-        document.documentElement.getAttribute("data-theme") || "light";
+        document.documentElement.getAttribute("data-theme") || "christmas";
       const next = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length];
       applyTheme(next, true);
     });

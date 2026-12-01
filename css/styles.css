@@ -130,6 +130,49 @@
   --shadow-dropdown: none;
 }
 
+/* Seasonal Christmas Theme (Warm Snow-Parchment, Cranberry & Evergreen Pine) */
+[data-theme="christmas"] {
+  --bg-page: #faf7f2;
+  --bg-card: #f3efe8;
+  --bg-card-gradient: linear-gradient(135deg, #f9f5ee 0%, #e8f1eb 100%);
+  --bg-surface: #ffffff;
+  --bg-pill: #ecf3ee;
+  --bg-badge-neutral: #efe9de;
+  --bg-badge-warm: #fbe5e4;
+  --bg-badge-teal: #dff0e6;
+  --bg-badge-alert: #fae0e0;
+
+  --text-primary: #18231d;
+  --text-secondary: #46584d;
+  --text-muted: #6b7c71;
+
+  --accent-primary: #b8292f;
+  --accent-primary-hover: #961e24;
+  --accent-text: #a92329;
+  --accent-teal: #165b3d;
+  --accent-teal-hover: #0e442c;
+  --holiday-gold: #c99738;
+
+  --btn-dark-bg: #144d35;
+  --btn-dark-hover: #0c3825;
+  --btn-dark-text: #ffffff;
+
+  --border-subtle: #dfeae2;
+  --border-strong: #c5d6cb;
+  --ring-track: #dce7df;
+
+  --status-success: #166c44;
+  --status-success-bg: #e1f4ea;
+  --status-error: #b8292f;
+  --status-error-bg: #fdeaea;
+  --status-goal-blue: #0b6bcb;
+  --status-goal-blue-bg: #dff0ff;
+  --focus-ring: #165b3d;
+
+  --shadow-card: 0 3px 12px rgba(20, 48, 34, 0.06);
+  --shadow-dropdown: 0 12px 32px rgba(20, 40, 30, 0.14);
+}
+
 /* ==========================================================================
    Reset & Base Typography
    ========================================================================== */
@@ -398,6 +441,9 @@ button {
   display: inline-block;
 }
 [data-theme="contrast"] .icon-contrast {
+  display: inline-block;
+}
+[data-theme="christmas"] .icon-christmas {
   display: inline-block;
 }
 
@@ -5178,5 +5224,79 @@ a.social-collab-card:focus-visible {
 
   .commit-rail-dot {
     left: -1.35rem;
+  }
+}
+
+/* ==========================================================================
+   Seasonal Christmas Theme Accents & Gentle Snowfall
+   ========================================================================== */
+
+[data-theme="christmas"] body {
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(22, 91, 61, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(184, 41, 47, 0.05) 0%, transparent 38%),
+    radial-gradient(circle at 50% 95%, rgba(201, 151, 56, 0.06) 0%, transparent 45%);
+}
+
+[data-theme="christmas"] .site-header {
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, #b8292f 0%, #c99738 25%, #165b3d 50%, #c99738 75%, #b8292f 100%) 1;
+}
+
+[data-theme="christmas"] .cohort-badge {
+  background-color: var(--bg-badge-teal);
+  border-color: rgba(22, 91, 61, 0.22);
+  color: var(--accent-teal);
+}
+
+[data-theme="christmas"] .brand-logo:hover {
+  color: var(--accent-teal);
+}
+
+[data-theme="christmas"] .card:hover {
+  border-color: rgba(201, 151, 56, 0.55);
+}
+
+[data-theme="christmas"] .theme-btn {
+  border-color: rgba(22, 91, 61, 0.35);
+}
+
+[data-theme="christmas"] .icon-christmas {
+  color: var(--accent-teal);
+}
+
+#holiday-snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 150;
+  overflow: hidden;
+}
+
+.holiday-snowflake {
+  position: absolute;
+  top: -10vh;
+  color: #b7d5c6;
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9);
+  user-select: none;
+  will-change: transform;
+  animation: holidaySnowfall var(--snow-dur, 14s) linear var(--snow-delay, 0s) infinite;
+}
+
+@keyframes holidaySnowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--snow-sway, 18px), 52vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-sway, 18px) * -0.5), 112vh, 0) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #holiday-snow-layer {
+    display: none;
   }
 }
