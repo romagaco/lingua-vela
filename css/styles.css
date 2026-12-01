@@ -271,7 +271,11 @@ button {
   z-index: 200;
   background-color: var(--bg-page);
   border-bottom: 1px solid var(--border-subtle);
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+  will-change: transform;
 }
 
 .header-inner {
@@ -3235,6 +3239,12 @@ body {
 
 /* Tablet screens (<= 1024px) */
 @media (max-width: 1024px) {
+  .site-header.is-hidden {
+    transform: translateY(-105%);
+    pointer-events: none;
+    box-shadow: none;
+  }
+
   .container {
     padding: 0 1.25rem;
   }
@@ -3257,15 +3267,26 @@ body {
   .header-inner {
     flex-direction: column;
     align-items: stretch;
-    padding: 0.75rem 1rem;
-    gap: 0.65rem;
+    min-height: auto;
+    padding: 0.55rem 0.9rem;
+    gap: 0.45rem;
   }
 
   .brand-nav-group {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.65rem;
+    gap: 0.45rem;
     width: 100%;
+  }
+
+  .brand-logo {
+    font-size: 1.2rem;
+    gap: 0.45rem;
+  }
+
+  .brand-logo-img {
+    width: 28px;
+    height: 28px;
   }
 
   .main-nav {
@@ -3275,12 +3296,12 @@ body {
   .nav-list {
     width: 100%;
     flex-wrap: wrap;
-    gap: 0.3rem;
+    gap: 0.25rem;
   }
 
   .nav-link {
-    padding: 0.45rem 0.65rem;
-    font-size: 0.85rem;
+    padding: 0.35rem 0.55rem;
+    font-size: 0.82rem;
   }
 
   .dropdown-menu {
@@ -3291,7 +3312,13 @@ body {
     width: 100%;
     justify-content: flex-start;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.4rem;
+  }
+
+  .lang-btn,
+  .theme-btn {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.78rem;
   }
 
   .hero-section {

@@ -4939,12 +4939,80 @@ function initPortPreviews() {
 }
 
 /* ==========================================================================
+   Mobile & Tablet Smart Auto-Hiding Header on Scroll
+   ========================================================================== */
+
+function initSmartMobileHeader() {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+
+  const mobileTabletQuery = window.matchMedia("(max-width: 1024px)");
+  let lastScrollY = window.scrollY || 0;
+  let ticking = false;
+  const SCROLL_DELTA = 8;
+
+  function updateHeaderVisibility() {
+    ticking = false;
+
+    if (!mobileTabletQuery.matches) {
+      header.classList.remove("is-hidden");
+      lastScrollY = window.scrollY || 0;
+      return;
+    }
+
+    const currentY = Math.max(0, window.scrollY || 0);
+    const headerHeight = header.offsetHeight || 72;
+
+    // Keep header visible near the top of the page or when keyboard focus is inside it
+    if (currentY <= headerHeight || header.contains(document.activeElement)) {
+      header.classList.remove("is-hidden");
+      lastScrollY = currentY;
+      return;
+    }
+
+    if (currentY > lastScrollY + SCROLL_DELTA) {
+      // Scrolling down: hide top bar to free up screen space
+      header.classList.add("is-hidden");
+      lastScrollY = currentY;
+    } else if (currentY < lastScrollY - SCROLL_DELTA) {
+      // Scrolling up: smoothly bring top bar back
+      header.classList.remove("is-hidden");
+      lastScrollY = currentY;
+    }
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateHeaderVisibility);
+        ticking = true;
+      }
+    },
+    { passive: true }
+  );
+
+  header.addEventListener("focusin", () => {
+    header.classList.remove("is-hidden");
+  });
+
+  if (typeof mobileTabletQuery.addEventListener === "function") {
+    mobileTabletQuery.addEventListener("change", () => {
+      if (!mobileTabletQuery.matches) {
+        header.classList.remove("is-hidden");
+      }
+    });
+  }
+}
+
+/* ==========================================================================
    Bootstrap Application on DOMContentLoaded
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   initLanguage();
+  initSmartMobileHeader();
 
   const pageType = document.body.getAttribute("data-page");
   if (pageType === "port") initPortPreviews();
