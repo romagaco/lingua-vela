@@ -160,6 +160,62 @@
         <span class="vocab-cat-name" data-i18n="catKitchen">Cocina Interactiva</span>
         <span class="vocab-cat-count" id="kitchen-total-badge">24</span>
       </button>
+
+      <button
+        type="button"
+        class="vocab-cat-btn vocab-cat-btn-interactive"
+        role="tab"
+        aria-selected="false"
+        aria-controls="living-room-panel"
+        id="tab-living-room"
+        data-vocab-tab="living-room"
+      >
+        <span class="vocab-cat-icon" aria-hidden="true">🛋️</span>
+        <span class="vocab-cat-name" data-i18n="catLivingRoom">Sala de Estar</span>
+        <span class="vocab-cat-count" id="living-room-total-badge">26</span>
+      </button>
+
+      <button
+        type="button"
+        class="vocab-cat-btn vocab-cat-btn-interactive"
+        role="tab"
+        aria-selected="false"
+        aria-controls="bathroom-panel"
+        id="tab-bathroom"
+        data-vocab-tab="bathroom"
+      >
+        <span class="vocab-cat-icon" aria-hidden="true">🛁</span>
+        <span class="vocab-cat-name" data-i18n="catBathroom">Baño Interactivo</span>
+        <span class="vocab-cat-count" id="bathroom-total-badge">26</span>
+      </button>
+
+      <button
+        type="button"
+        class="vocab-cat-btn vocab-cat-btn-interactive"
+        role="tab"
+        aria-selected="false"
+        aria-controls="bedroom-panel"
+        id="tab-bedroom"
+        data-vocab-tab="bedroom"
+      >
+        <span class="vocab-cat-icon" aria-hidden="true">🛏️</span>
+        <span class="vocab-cat-name" data-i18n="catBedroom">Dormitorio</span>
+        <span class="vocab-cat-count" id="bedroom-total-badge">26</span>
+      </button>
+
+      <button
+        type="button"
+        class="vocab-cat-btn vocab-cat-btn-interactive"
+        role="tab"
+        aria-selected="false"
+        aria-controls="gym-panel"
+        id="tab-gym"
+        data-vocab-tab="gym"
+      >
+        <span class="vocab-cat-icon" aria-hidden="true">🏋️</span>
+        <span class="vocab-cat-name" data-i18n="catGym">Gimnasio</span>
+        <span class="vocab-cat-count" id="gym-total-badge">26</span>
+      </button>
     </nav>
 
     <!-- 1. Animals Section & Interactive Flashcards -->
@@ -307,6 +363,26 @@
       <div id="kitchen-interactive-root"></div>
     </section>
 
+    <!-- 5. Interactive Living Room Visual Scene -->
+    <section id="living-room-panel" class="vocab-panel" role="tabpanel" aria-labelledby="tab-living-room" hidden>
+      <div id="living-room-interactive-root"></div>
+    </section>
+
+    <!-- 6. Interactive Bathroom Visual Scene -->
+    <section id="bathroom-panel" class="vocab-panel" role="tabpanel" aria-labelledby="tab-bathroom" hidden>
+      <div id="bathroom-interactive-root"></div>
+    </section>
+
+    <!-- 7. Interactive Bedroom Visual Scene -->
+    <section id="bedroom-panel" class="vocab-panel" role="tabpanel" aria-labelledby="tab-bedroom" hidden>
+      <div id="bedroom-interactive-root"></div>
+    </section>
+
+    <!-- 8. Interactive Gym Visual Scene -->
+    <section id="gym-panel" class="vocab-panel" role="tabpanel" aria-labelledby="tab-gym" hidden>
+      <div id="gym-interactive-root"></div>
+    </section>
+
     <!-- Bottom Navigation -->
     <div style="margin: 2.5rem 0 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
       <a href="lessons.html" class="btn btn-dark" data-i18n="backToLessons">← Volver a Lecciones</a>
@@ -337,6 +413,11 @@
   <script src="../js/vocabulary-ocean.js" defer></script>
   <script src="../js/vocabulary-travel.js" defer></script>
   <script src="../js/vocabulary-kitchen.js" defer></script>
+  <script src="../js/vocabulary-scene-engine.js" defer></script>
+  <script src="../js/vocabulary-living-room.js" defer></script>
+  <script src="../js/vocabulary-bathroom.js" defer></script>
+  <script src="../js/vocabulary-bedroom.js" defer></script>
+  <script src="../js/vocabulary-gym.js" defer></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const tabs = Array.from(document.querySelectorAll("[data-vocab-tab]"));
@@ -345,6 +426,10 @@
         ocean: document.getElementById("ocean-panel"),
         travel: document.getElementById("travel-panel"),
         kitchen: document.getElementById("kitchen-panel"),
+        "living-room": document.getElementById("living-room-panel"),
+        bathroom: document.getElementById("bathroom-panel"),
+        bedroom: document.getElementById("bedroom-panel"),
+        gym: document.getElementById("gym-panel"),
       };
 
       function activateTab(tabKey, updateUrl = true) {
