@@ -39,7 +39,10 @@ Goal: make language learning accessible and easy to contribute to.
 │   ├── practice-realworld-data.js # Data for Click-to-Fix Error Detective & Register Sorter (a0–c2)
 │   ├── practice-realworld.js     # Interactive Proofreading & Tone/Register Sorter renderer
 │   ├── updates.js           # Live GitHub commits & modern changelog timeline renderer
-│   └── vocabulary-animals.js # Animals flashcards (40 animals, click-to-reveal)
+│   ├── vocabulary-animals.js # Animals flashcards (40 animals, click-to-reveal)
+│   ├── vocabulary-ocean.js   # Ocean & Marine Life flashcards (30 cards, click-to-reveal)
+│   ├── vocabulary-travel.js  # Travel & Exploration flashcards (30 cards, click-to-reveal)
+│   └── vocabulary-kitchen.js # Interactive Kitchen SVG scene (24 clickable objects + Find-It Challenge)
 ├── assets/                  # Images, icons, audio, etc.
 ├── pages/                   # Separate HTML pages (top nav: Port, Lessons, Practice, Books, My Ship)
 │   ├── lessons.html         # Lessons hub — categories & large icon menu of the 7 levels

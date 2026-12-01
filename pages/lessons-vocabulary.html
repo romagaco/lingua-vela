@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="LinguaVela — Categoría de Vocabulario: Flashcards interactivas de Animales con datos curiosos, países y poblaciones." />
-  <title>Vocabulario: Animales | LinguaVela</title>
+  <meta name="description" content="LinguaVela — Categoría de Vocabulario: Flashcards interactivas de Animales, Océano y Vida Marina, Viajes y Exploración, y una Cocina Interactiva." />
+  <title>Vocabulario Interactivo | LinguaVela</title>
 
   <link rel="icon" type="image/png" href="../logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -103,7 +103,7 @@
       </p>
     </section>
 
-    <!-- Categories Navigation: Animals Icon Category -->
+    <!-- Categories Navigation: Animals, Ocean, Travel & Interactive Kitchen -->
     <nav class="vocab-categories-bar" role="tablist" aria-label="Categorías de vocabulario">
       <button
         type="button"
@@ -112,6 +112,7 @@
         aria-selected="true"
         aria-controls="animals-panel"
         id="tab-animals"
+        data-vocab-tab="animals"
       >
         <span class="vocab-cat-icon" aria-hidden="true">🐾</span>
         <span class="vocab-cat-name" data-i18n="catAnimals">Animales (Animals)</span>
@@ -121,30 +122,48 @@
       <button
         type="button"
         class="vocab-cat-btn"
-        disabled
-        title="Próxima categoría"
-        aria-disabled="true"
+        role="tab"
+        aria-selected="false"
+        aria-controls="ocean-panel"
+        id="tab-ocean"
+        data-vocab-tab="ocean"
       >
         <span class="vocab-cat-icon" aria-hidden="true">🌊</span>
         <span class="vocab-cat-name" data-i18n="catOcean">Océano y Vida Marina</span>
-        <span class="badge badge-neutral" style="font-size: 0.68rem;" data-i18n="comingSoonPill">Pronto</span>
+        <span class="vocab-cat-count" id="ocean-total-badge">30</span>
       </button>
 
       <button
         type="button"
         class="vocab-cat-btn"
-        disabled
-        title="Próxima categoría"
-        aria-disabled="true"
+        role="tab"
+        aria-selected="false"
+        aria-controls="travel-panel"
+        id="tab-travel"
+        data-vocab-tab="travel"
       >
         <span class="vocab-cat-icon" aria-hidden="true">🧭</span>
         <span class="vocab-cat-name" data-i18n="catTravel">Viajes y Exploración</span>
-        <span class="badge badge-neutral" style="font-size: 0.68rem;" data-i18n="comingSoonPill">Pronto</span>
+        <span class="vocab-cat-count" id="travel-total-badge">30</span>
+      </button>
+
+      <button
+        type="button"
+        class="vocab-cat-btn vocab-cat-btn-interactive"
+        role="tab"
+        aria-selected="false"
+        aria-controls="kitchen-panel"
+        id="tab-kitchen"
+        data-vocab-tab="kitchen"
+      >
+        <span class="vocab-cat-icon" aria-hidden="true">🍳</span>
+        <span class="vocab-cat-name" data-i18n="catKitchen">Cocina Interactiva</span>
+        <span class="vocab-cat-count" id="kitchen-total-badge">24</span>
       </button>
     </nav>
 
-    <!-- Animals Section & Interactive Flashcards -->
-    <section id="animals-panel" role="tabpanel" aria-labelledby="tab-animals" aria-live="polite">
+    <!-- 1. Animals Section & Interactive Flashcards -->
+    <section id="animals-panel" class="vocab-panel" role="tabpanel" aria-labelledby="tab-animals" aria-live="polite">
       <!-- Toolbar: Search, Counter & Action Buttons -->
       <div class="flashcards-toolbar">
         <div class="flashcards-search-wrap">
@@ -190,6 +209,104 @@
       <div id="animals-flashcards-grid" class="flashcards-grid"></div>
     </section>
 
+    <!-- 2. Ocean & Marine Life Section & Interactive Flashcards -->
+    <section id="ocean-panel" class="vocab-panel" role="tabpanel" aria-labelledby="tab-ocean" aria-live="polite" hidden>
+      <div class="flashcards-toolbar">
+        <div class="flashcards-search-wrap">
+          <span class="flashcards-search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="ocean-search-input"
+            placeholder="Buscar vida marina (ej. Coral, Shark, Octopus)..."
+            aria-label="Buscar vida marina"
+          />
+        </div>
+
+        <div class="flashcards-stats">
+          <span>
+            <strong data-i18n="statTotalLabel">Total:</strong>
+            <span id="ocean-total-count">30</span>
+          </span>
+          <span>•</span>
+          <span>
+            <strong data-i18n="statRevealedLabel">Reveladas:</strong>
+            <span id="ocean-revealed-count" class="badge badge-teal" style="font-size: 0.8rem;">0</span>
+            / <span id="ocean-total-denom">30</span>
+          </span>
+        </div>
+
+        <div class="flashcards-actions">
+          <button type="button" id="ocean-flip-all-btn" class="btn btn-light" style="padding: 0.55rem 0.95rem; font-size: 0.86rem;">
+            <span aria-hidden="true">🔄</span>
+            <span data-i18n="btnFlipAll">Voltear todas</span>
+          </button>
+          <button type="button" id="ocean-hide-all-btn" class="btn btn-light" style="padding: 0.55rem 0.95rem; font-size: 0.86rem;">
+            <span aria-hidden="true">↺</span>
+            <span data-i18n="btnHideAll">Ocultar todas</span>
+          </button>
+          <button type="button" id="ocean-shuffle-btn" class="btn btn-light" style="padding: 0.55rem 0.95rem; font-size: 0.86rem;">
+            <span aria-hidden="true">🎲</span>
+            <span data-i18n="btnShuffle">Mezclar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Flashcards Grid (Rendered by js/vocabulary-ocean.js) -->
+      <div id="ocean-flashcards-grid" class="flashcards-grid"></div>
+    </section>
+
+    <!-- 3. Travel & Exploration Section & Interactive Flashcards -->
+    <section id="travel-panel" class="vocab-panel" role="tabpanel" aria-labelledby="tab-travel" aria-live="polite" hidden>
+      <div class="flashcards-toolbar">
+        <div class="flashcards-search-wrap">
+          <span class="flashcards-search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="travel-search-input"
+            placeholder="Buscar viajes (ej. Compass, Passport, Fjord)..."
+            aria-label="Buscar términos de viaje"
+          />
+        </div>
+
+        <div class="flashcards-stats">
+          <span>
+            <strong data-i18n="statTotalLabel">Total:</strong>
+            <span id="travel-total-count">30</span>
+          </span>
+          <span>•</span>
+          <span>
+            <strong data-i18n="statRevealedLabel">Reveladas:</strong>
+            <span id="travel-revealed-count" class="badge badge-teal" style="font-size: 0.8rem;">0</span>
+            / <span id="travel-total-denom">30</span>
+          </span>
+        </div>
+
+        <div class="flashcards-actions">
+          <button type="button" id="travel-flip-all-btn" class="btn btn-light" style="padding: 0.55rem 0.95rem; font-size: 0.86rem;">
+            <span aria-hidden="true">🔄</span>
+            <span data-i18n="btnFlipAll">Voltear todas</span>
+          </button>
+          <button type="button" id="travel-hide-all-btn" class="btn btn-light" style="padding: 0.55rem 0.95rem; font-size: 0.86rem;">
+            <span aria-hidden="true">↺</span>
+            <span data-i18n="btnHideAll">Ocultar todas</span>
+          </button>
+          <button type="button" id="travel-shuffle-btn" class="btn btn-light" style="padding: 0.55rem 0.95rem; font-size: 0.86rem;">
+            <span aria-hidden="true">🎲</span>
+            <span data-i18n="btnShuffle">Mezclar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Flashcards Grid (Rendered by js/vocabulary-travel.js) -->
+      <div id="travel-flashcards-grid" class="flashcards-grid"></div>
+    </section>
+
+    <!-- 4. Interactive Kitchen Visual Scene -->
+    <section id="kitchen-panel" class="vocab-panel" role="tabpanel" aria-labelledby="tab-kitchen" hidden>
+      <!-- Interactive Scene & Word Inspector (Rendered by js/vocabulary-kitchen.js) -->
+      <div id="kitchen-interactive-root"></div>
+    </section>
+
     <!-- Bottom Navigation -->
     <div style="margin: 2.5rem 0 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
       <a href="lessons.html" class="btn btn-dark" data-i18n="backToLessons">← Volver a Lecciones</a>
@@ -217,5 +334,58 @@
 
   <script src="../js/main.js?v=4" defer></script>
   <script src="../js/vocabulary-animals.js" defer></script>
+  <script src="../js/vocabulary-ocean.js" defer></script>
+  <script src="../js/vocabulary-travel.js" defer></script>
+  <script src="../js/vocabulary-kitchen.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const tabs = Array.from(document.querySelectorAll("[data-vocab-tab]"));
+      const panels = {
+        animals: document.getElementById("animals-panel"),
+        ocean: document.getElementById("ocean-panel"),
+        travel: document.getElementById("travel-panel"),
+        kitchen: document.getElementById("kitchen-panel"),
+      };
+
+      function activateTab(tabKey, updateUrl = true) {
+        if (!panels[tabKey]) return;
+        tabs.forEach((btn) => {
+          const isMatch = btn.getAttribute("data-vocab-tab") === tabKey;
+          btn.classList.toggle("active", isMatch);
+          btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+        });
+        Object.entries(panels).forEach(([key, panel]) => {
+          if (panel) panel.hidden = key !== tabKey;
+        });
+        if (updateUrl && window.history && window.history.replaceState) {
+          const url = new URL(window.location.href);
+          url.searchParams.set("tab", tabKey);
+          window.history.replaceState({}, "", url);
+        }
+      }
+
+      tabs.forEach((btn, idx) => {
+        btn.addEventListener("click", () => {
+          activateTab(btn.getAttribute("data-vocab-tab"));
+        });
+        btn.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            const nextIdx =
+              e.key === "ArrowRight"
+                ? (idx + 1) % tabs.length
+                : (idx - 1 + tabs.length) % tabs.length;
+            tabs[nextIdx].focus();
+            activateTab(tabs[nextIdx].getAttribute("data-vocab-tab"));
+          }
+        });
+      });
+
+      const initialTab = new URLSearchParams(window.location.search).get("tab");
+      if (initialTab && panels[initialTab]) {
+        activateTab(initialTab, false);
+      }
+    });
+  </script>
 </body>
 </html>
