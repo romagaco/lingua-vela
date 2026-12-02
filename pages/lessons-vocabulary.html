@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="../css/styles.css?v=4" />
+  <link rel="stylesheet" href="../css/styles.css?v=5" />
 </head>
 <body data-page="lesson-vocabulary">
   <a href="#main-content" class="skip-link" data-i18n="skipLink">Saltar al contenido principal</a>
@@ -216,6 +216,34 @@
         <span class="vocab-cat-name" data-i18n="catGym">Gimnasio</span>
         <span class="vocab-cat-count" id="gym-total-badge">26</span>
       </button>
+
+      <button
+        type="button"
+        class="vocab-cat-btn vocab-cat-btn-interactive"
+        role="tab"
+        aria-selected="false"
+        aria-controls="motor-panel"
+        id="tab-motor"
+        data-vocab-tab="motor"
+      >
+        <span class="vocab-cat-icon" aria-hidden="true">⚙️</span>
+        <span class="vocab-cat-name" data-i18n="catMotor">Motor (Engine)</span>
+        <span class="vocab-cat-count" id="motor-total-badge">24</span>
+      </button>
+
+      <button
+        type="button"
+        class="vocab-cat-btn vocab-cat-btn-interactive"
+        role="tab"
+        aria-selected="false"
+        aria-controls="safari-panel"
+        id="tab-safari"
+        data-vocab-tab="safari"
+      >
+        <span class="vocab-cat-icon" aria-hidden="true">🦁</span>
+        <span class="vocab-cat-name" data-i18n="catSafari">Safari</span>
+        <span class="vocab-cat-count" id="safari-total-badge">24</span>
+      </button>
     </nav>
 
     <!-- 1. Animals Section & Interactive Flashcards -->
@@ -383,6 +411,16 @@
       <div id="gym-interactive-root"></div>
     </section>
 
+    <!-- 9. Interactive Car Engine (Motor) Visual Scene -->
+    <section id="motor-panel" class="vocab-panel" role="tabpanel" aria-labelledby="tab-motor" hidden>
+      <div id="motor-interactive-root"></div>
+    </section>
+
+    <!-- 10. Interactive Safari Animals Visual Scene -->
+    <section id="safari-panel" class="vocab-panel" role="tabpanel" aria-labelledby="tab-safari" hidden>
+      <div id="safari-interactive-root"></div>
+    </section>
+
     <!-- Bottom Navigation -->
     <div style="margin: 2.5rem 0 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
       <a href="lessons.html" class="btn btn-dark" data-i18n="backToLessons">← Volver a Lecciones</a>
@@ -408,16 +446,18 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=4" defer></script>
+  <script src="../js/main.js?v=5" defer></script>
   <script src="../js/vocabulary-animals.js" defer></script>
   <script src="../js/vocabulary-ocean.js" defer></script>
   <script src="../js/vocabulary-travel.js" defer></script>
   <script src="../js/vocabulary-kitchen.js" defer></script>
-  <script src="../js/vocabulary-scene-engine.js" defer></script>
+  <script src="../js/vocabulary-scene-engine.js?v=2" defer></script>
   <script src="../js/vocabulary-living-room.js" defer></script>
   <script src="../js/vocabulary-bathroom.js" defer></script>
   <script src="../js/vocabulary-bedroom.js" defer></script>
   <script src="../js/vocabulary-gym.js" defer></script>
+  <script src="../js/vocabulary-motor.js" defer></script>
+  <script src="../js/vocabulary-safari.js" defer></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const tabs = Array.from(document.querySelectorAll("[data-vocab-tab]"));
@@ -430,6 +470,8 @@
         bathroom: document.getElementById("bathroom-panel"),
         bedroom: document.getElementById("bedroom-panel"),
         gym: document.getElementById("gym-panel"),
+        motor: document.getElementById("motor-panel"),
+        safari: document.getElementById("safari-panel"),
       };
 
       function activateTab(tabKey, updateUrl = true) {

@@ -43,11 +43,13 @@ Goal: make language learning accessible and easy to contribute to.
 │   ├── vocabulary-ocean.js   # Ocean & Marine Life flashcards (30 cards, click-to-reveal)
 │   ├── vocabulary-travel.js  # Travel & Exploration flashcards (30 cards, click-to-reveal)
 │   ├── vocabulary-kitchen.js # Interactive Kitchen SVG scene (24 clickable objects + Find-It Challenge)
-│   ├── vocabulary-scene-engine.js # Reusable engine for interactive clickable SVG vocabulary rooms
+│   ├── vocabulary-scene-engine.js # Reusable engine for interactive clickable SVG vocabulary scenes (Explore, Point & Find, List Mode)
 │   ├── vocabulary-living-room.js  # Interactive Living Room SVG scene (26 clickable objects)
 │   ├── vocabulary-bathroom.js     # Interactive Bathroom SVG scene (26 clickable objects)
 │   ├── vocabulary-bedroom.js      # Interactive Bedroom SVG scene (26 clickable objects)
-│   └── vocabulary-gym.js          # Interactive Gym SVG scene (26 clickable objects)
+│   ├── vocabulary-gym.js          # Interactive Gym SVG scene (26 clickable objects)
+│   ├── vocabulary-motor.js        # Interactive Car Engine / Motor SVG scene (24 clickable parts)
+│   └── vocabulary-safari.js       # Interactive Safari SVG scene (24 clickable & listable animals)
 ├── assets/                  # Images, icons, audio, etc.
 ├── pages/                   # Separate HTML pages (top nav: Port, Lessons, Practice, Books, My Ship)
 │   ├── lessons.html         # Lessons hub — categories & large icon menu of the 7 levels
