@@ -137,7 +137,14 @@
       ? "🎭 Roleplay · Diálogo"
       : "🎭 Situational Roleplay";
 
+    const grammarGuideLabel = fullEn
+      ? "📘 Complete Grammar Guide"
+      : levelId === "a0"
+      ? "📘 Gramática Completa (Pre-A1)"
+      : "📘 Guía Completa de Gramática";
+
     return [
+      { id: "sec-grammar-guide", label: grammarGuideLabel },
       { id: "sec-reading", label: readingLabel },
       { id: "sec-expressions", label: exprLabel },
       { id: "sec-roleplay", label: roleplayLabel },
@@ -603,6 +610,11 @@
   }
 
   function renderSection(levelId, tabId) {
+    if (tabId === "sec-grammar-guide") {
+      return window.LinguaGrammarLessons
+        ? window.LinguaGrammarLessons.renderSection(levelId)
+        : "";
+    }
     if (tabId === "sec-reading") return renderReadingSection(levelId);
     if (tabId === "sec-expressions") return renderExpressionsSection(levelId);
     if (tabId === "sec-roleplay") return renderRoleplaySection(levelId);
@@ -610,7 +622,11 @@
   }
 
   function renderAll(levelId) {
+    const grammarHtml = window.LinguaGrammarLessons
+      ? window.LinguaGrammarLessons.renderSection(levelId)
+      : "";
     return `
+      ${grammarHtml}
       ${renderReadingSection(levelId)}
       ${renderExpressionsSection(levelId)}
       ${renderRoleplaySection(levelId)}
@@ -618,6 +634,12 @@
   }
 
   function handleClick(event, levelId, rerender) {
+    if (
+      window.LinguaGrammarLessons &&
+      window.LinguaGrammarLessons.handleClick(event, levelId, rerender)
+    ) {
+      return true;
+    }
     const allData = window.LINGUAVELA_LEVEL_SECTIONS || {};
     const lvlData = allData[levelId];
     if (!lvlData) return false;
