@@ -4,7 +4,7 @@
  * Default Language: Spanish (es), with instant full switch to English (en).
  */
 
-const STORAGE_THEME_KEY = "linguavela-theme-holiday-2026";
+const STORAGE_THEME_KEY = "linguavela-theme-60-30-10";
 const STORAGE_LANG_KEY = "linguavela-lang";
 const STORAGE_PROGRESS_KEY = "linguavela-progress";
 const STORAGE_AVATAR_KEY = "linguavela-avatar";
@@ -291,6 +291,18 @@ const UI_TEXT = {
     openResourcesBtn: "Ver Recursos y Guía PDF →",
     openUpdatesBtn: "Novedades y Commits",
     portVisitsLabel: "visitas al puerto",
+    heroPillarRanks: "7 rangos náuticos (Pre-A1 → C2)",
+    heroPillarFree: "100% abierto y sin registro",
+    heroPillarLabs: "Lecciones, práctica, libros y exámenes",
+    heroRouteLabel: "RUTA DE NAVEGACIÓN",
+    heroRouteTitle: "Tu travesía paso a paso",
+    heroRouteStep1: "Nivel 1 · Terrícola — Primeros sonidos y saludos",
+    heroRouteStep4: "Nivel 4 · Marinero — Conversaciones reales",
+    heroRouteStep7: "Nivel 7 · Capitán — Dominio fluido y natural",
+    heroQuickLessons: "Lecciones",
+    heroQuickPractice: "Práctica",
+    heroQuickExams: "Exámenes",
+    heroScrollCue: "Desliza hacia abajo para explorar el puerto",
     updatesPageEyebrow: "BITÁCORA DE DESARROLLO • NOVEDADES EN VIVO",
     updatesPageTitle: "Novedades y Commits de LinguaVela",
     updatesPageSubtitle:
@@ -538,6 +550,18 @@ const UI_TEXT = {
     openResourcesBtn: "View Resources & PDF Blueprint →",
     openUpdatesBtn: "Updates & Commits",
     portVisitsLabel: "port visits",
+    heroPillarRanks: "7 nautical ranks (Pre-A1 → C2)",
+    heroPillarFree: "100% open & no sign-up",
+    heroPillarLabs: "Lessons, practice, books & exams",
+    heroRouteLabel: "VOYAGE ROUTE",
+    heroRouteTitle: "Your step-by-step voyage",
+    heroRouteStep1: "Level 1 · Landlubber — First sounds & greetings",
+    heroRouteStep4: "Level 4 · Sailor — Real conversations",
+    heroRouteStep7: "Level 7 · Captain — Fluent, nuanced mastery",
+    heroQuickLessons: "Lessons",
+    heroQuickPractice: "Practice",
+    heroQuickExams: "Exams",
+    heroScrollCue: "Scroll down to explore the port",
     updatesPageEyebrow: "DEVELOPMENT LOGBOOK • LIVE CHANGELOG",
     updatesPageTitle: "LinguaVela Updates & Commits",
     updatesPageSubtitle:
@@ -3658,7 +3682,7 @@ function announceToScreenReader(message) {
    Theme Management (Christmas Seasonal / Light / Dark / High Contrast)
    ========================================================================== */
 
-const THEMES = ["christmas", "light", "dark", "contrast"];
+const THEMES = ["light", "dark", "contrast", "christmas"];
 
 function ensureChristmasThemeIcon(toggleBtn) {
   if (!toggleBtn || typeof toggleBtn.querySelector !== "function") return;
@@ -3715,7 +3739,7 @@ function syncHolidaySnow(isActive) {
 }
 
 function applyTheme(themeId, announce = false) {
-  const validTheme = THEMES.includes(themeId) ? themeId : "christmas";
+  const validTheme = THEMES.includes(themeId) ? themeId : "light";
   document.documentElement.setAttribute("data-theme", validTheme);
 
   const toggleBtn = document.getElementById("theme-toggle-btn");
@@ -3723,10 +3747,10 @@ function applyTheme(themeId, announce = false) {
   const dict = UI_TEXT[currentLang] || UI_TEXT.es;
 
   const labelMap = {
-    christmas: dict.themeChristmas,
     light: dict.themeLight,
     dark: dict.themeDark,
     contrast: dict.themeContrast,
+    christmas: dict.themeChristmas,
   };
 
   if (toggleBtn) {
@@ -3742,15 +3766,15 @@ function applyTheme(themeId, announce = false) {
   if (toggleBtn) {
     const titleText =
       currentLang === "es"
-        ? "Cambiar tema (Navidad / Brisa / Océano Oscuro / Alto Contraste)"
-        : "Switch theme (Christmas / Breeze / Dark Ocean / High Contrast)";
+        ? "Cambiar tema (Brisa / Océano Oscuro / Alto Contraste / Navidad)"
+        : "Switch theme (Breeze / Dark Ocean / High Contrast / Christmas)";
     toggleBtn.setAttribute("title", titleText);
-    toggleBtn.setAttribute("aria-pressed", String(validTheme !== "christmas"));
+    toggleBtn.setAttribute("aria-pressed", String(validTheme !== "light"));
     toggleBtn.setAttribute(
       "aria-label",
       currentLang === "es"
-        ? `Cambiar tema de color (Navidad / Brisa / Océano / Contraste). Tema actual: ${labelMap[validTheme]}`
-        : `Change color theme (Christmas / Breeze / Ocean / Contrast). Current theme: ${labelMap[validTheme]}`
+        ? `Cambiar tema de color (Brisa / Océano / Contraste / Navidad). Tema actual: ${labelMap[validTheme]}`
+        : `Change color theme (Breeze / Ocean / Contrast / Christmas). Current theme: ${labelMap[validTheme]}`
     );
   }
 
@@ -3785,14 +3809,14 @@ function initTheme() {
   ) {
     applyTheme("contrast", false);
   } else {
-    applyTheme("christmas", false);
+    applyTheme("light", false);
   }
 
   const toggleBtn = document.getElementById("theme-toggle-btn");
   if (toggleBtn) {
     toggleBtn.addEventListener("click", () => {
       const current =
-        document.documentElement.getAttribute("data-theme") || "christmas";
+        document.documentElement.getAttribute("data-theme") || "light";
       const next = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length];
       applyTheme(next, true);
     });
@@ -5017,11 +5041,32 @@ function initSmartMobileHeader() {
   }
 }
 
+function initHeaderHeightObserver() {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+
+  const syncHeight = () => {
+    const h = header.offsetHeight;
+    if (h > 0) {
+      document.documentElement.style.setProperty("--header-height", `${h}px`);
+    }
+  };
+
+  syncHeight();
+
+  if (typeof ResizeObserver === "function") {
+    const observer = new ResizeObserver(syncHeight);
+    observer.observe(header);
+  }
+  window.addEventListener("resize", syncHeight, { passive: true });
+}
+
 /* ==========================================================================
    Bootstrap Application on DOMContentLoaded
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
+  initHeaderHeightObserver();
   initTheme();
   initLanguage();
   initSmartMobileHeader();

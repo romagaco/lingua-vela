@@ -5,93 +5,111 @@
 
 :root,
 [data-theme="light"] {
-  /* Sahara & Ocean Light Palette (Default) */
-  --bg-page: #fdfaf5;
-  --bg-card: #f6efe6;
-  --bg-card-gradient: linear-gradient(135deg, #f6efe6 0%, #efe2d1 100%);
+  /* Typography — Modern Soft Sans Pairing */
+  --font-sans: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Outfit", "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --header-height: 4.65rem;
+
+  /* 60-30-10 Color System (Harmonized with LinguaVela Logo)
+     60% Dominant Neutral Canvas: Soft Ice-Pearl & Pure White
+     30% Secondary Structural: Deep Ocean Teal & Ocean Mist
+     10% Focal Accent: Vibrant Sail Coral */
+  --bg-page: #f6f9fc;
+  --bg-card: #ffffff;
+  --bg-secondary-soft: #eaf3f7;
+  --bg-card-gradient: linear-gradient(135deg, #edf5f9 0%, #e0eff5 100%);
   --bg-surface: #ffffff;
-  --bg-pill: #f1e8dc;
-  --bg-badge-neutral: #e7ddd1;
-  --bg-badge-warm: #f7dfd4;
-  --bg-badge-teal: #dcecf0;
-  --bg-badge-alert: #f8dede;
+  --bg-pill: #e6f1f6;
+  --bg-badge-neutral: #eaf1f5;
+  --bg-badge-warm: #fdeae4;
+  --bg-badge-teal: #dcedf4;
+  --bg-badge-alert: #fde8e8;
 
-  --text-primary: #1c1917;
-  --text-secondary: #5f554c;
-  --text-muted: #84776c;
+  --text-primary: #102530;
+  --text-secondary: #455e6b;
+  --text-muted: #6d8592;
 
-  --accent-primary: #c85223;
-  --accent-primary-hover: #a84017;
-  --accent-text: #c85223;
-  --accent-teal: #00526c;
-  --accent-teal-hover: #003d52;
+  /* 10% Focal Accent (Sail Coral — WCAG AA >= 4.59:1 with #ffffff) */
+  --accent-primary: #d4411a;
+  --accent-primary-hover: #b83512;
+  --accent-text: #c93b14;
 
-  --btn-dark-bg: #004359;
-  --btn-dark-hover: #002f40;
+  /* 30% Secondary Brand Color (Ocean Teal) */
+  --accent-teal: #035870;
+  --accent-teal-hover: #024357;
+
+  --btn-dark-bg: #035870;
+  --btn-dark-hover: #024357;
   --btn-dark-text: #ffffff;
 
-  --border-subtle: #eadfd2;
-  --border-strong: #d5c4b0;
-  --ring-track: #e6d8c8;
+  --border-subtle: #e1ecf2;
+  --border-strong: #bfd7e3;
+  --ring-track: #d7e7ef;
 
-  --status-success: #1f7a4c;
-  --status-success-bg: #e3f5ec;
-  --status-error: #c0392b;
+  --status-success: #1b7a52;
+  --status-success-bg: #e2f5ec;
+  --status-error: #c6372b;
   --status-error-bg: #fdeaea;
   --status-goal-blue: #0b6bcb;
   --status-goal-blue-bg: #dff0ff;
-  --focus-ring: #00526c;
+  --focus-ring: #035870;
 
-  --shadow-card: 0 2px 10px rgba(30, 25, 20, 0.04);
-  --shadow-dropdown: 0 12px 32px rgba(20, 18, 15, 0.12);
+  --shadow-card: 0 4px 18px rgba(16, 37, 48, 0.05);
+  --shadow-dropdown: 0 14px 36px rgba(16, 37, 48, 0.12);
 }
 
-/* Midnight Ocean Dark Theme (Low-glare Reading & Accessibility) */
+/* Midnight Ocean Dark Theme — 60-30-10 Dark Mode */
 [data-theme="dark"] {
-  --bg-page: #111619;
-  --bg-card: #182026;
-  --bg-card-gradient: linear-gradient(135deg, #182026 0%, #1f2a33 100%);
-  --bg-surface: #202b33;
-  --bg-pill: #232f38;
-  --bg-badge-neutral: #2a3742;
-  --bg-badge-warm: #3d261e;
-  --bg-badge-teal: #173845;
-  --bg-badge-alert: #3e2222;
+  --bg-page: #0b151c;
+  --bg-card: #11202a;
+  --bg-secondary-soft: #142836;
+  --bg-card-gradient: linear-gradient(135deg, #132532 0%, #193142 100%);
+  --bg-surface: #162834;
+  --bg-pill: #183242;
+  --bg-badge-neutral: #1b3140;
+  --bg-badge-warm: #3a2119;
+  --bg-badge-teal: #153647;
+  --bg-badge-alert: #3d1f20;
 
-  --text-primary: #f2f5f7;
-  --text-secondary: #b6c2c9;
-  --text-muted: #8898a3;
+  --text-primary: #f0f6fa;
+  --text-secondary: #b4c7d2;
+  --text-muted: #829aa8;
 
-  --accent-primary: #ff6b3d;
-  --accent-primary-hover: #ff825c;
-  --accent-text: #ff794f;
-  --accent-teal: #4fc3e8;
-  --accent-teal-hover: #75d2f0;
+  /* 10% Focal Coral Accent */
+  --accent-primary: #ff6b42;
+  --accent-primary-hover: #ff825e;
+  --accent-text: #ff825e;
 
-  --btn-dark-bg: #f2f5f7;
-  --btn-dark-hover: #ffffff;
-  --btn-dark-text: #111619;
+  /* 30% Ocean Teal Structure */
+  --accent-teal: #56cbe8;
+  --accent-teal-hover: #7ad9f0;
 
-  --border-subtle: #283640;
-  --border-strong: #3c4f5e;
-  --ring-track: #2b3945;
+  --btn-dark-bg: #1c4257;
+  --btn-dark-hover: #25556f;
+  --btn-dark-text: #f0f6fa;
+
+  --border-subtle: #1f3442;
+  --border-strong: #2e4b5e;
+  --ring-track: #223847;
 
   --status-success: #4cd98c;
-  --status-success-bg: #153826;
+  --status-success-bg: #143625;
   --status-error: #ff7369;
   --status-error-bg: #3b1b19;
   --status-goal-blue: #58b4ff;
   --status-goal-blue-bg: #122d47;
-  --focus-ring: #4fc3e8;
+  --focus-ring: #56cbe8;
 
-  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
-  --shadow-dropdown: 0 12px 32px rgba(0, 0, 0, 0.6);
+  --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-dropdown: 0 14px 36px rgba(0, 0, 0, 0.6);
 }
 
 /* WCAG AAA High-Contrast Theme */
 [data-theme="contrast"] {
   --bg-page: #000000;
   --bg-card: #0a0a0a;
+  --bg-secondary-soft: #101010;
   --bg-card-gradient: none;
   --bg-surface: #141414;
   --bg-pill: #1c1c1c;
@@ -134,6 +152,7 @@
 [data-theme="christmas"] {
   --bg-page: #faf7f2;
   --bg-card: #f3efe8;
+  --bg-secondary-soft: #ecf3ee;
   --bg-card-gradient: linear-gradient(135deg, #f9f5ee 0%, #e8f1eb 100%);
   --bg-surface: #ffffff;
   --bg-pill: #ecf3ee;
@@ -193,8 +212,8 @@ html {
 body {
   background-color: var(--bg-page);
   color: var(--text-primary);
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.55;
+  font-family: var(--font-sans);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.2s ease, color 0.2s ease;
   min-height: 100vh;
@@ -270,6 +289,9 @@ button {
   top: 0;
   z-index: 200;
   background-color: var(--bg-page);
+  background-color: color-mix(in srgb, var(--bg-page) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-subtle);
   transition:
     transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
@@ -296,10 +318,11 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: "Newsreader", Georgia, serif;
-  font-weight: 600;
-  font-size: 1.4rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.38rem;
   letter-spacing: -0.02em;
+  color: var(--text-primary);
   flex-shrink: 0;
 }
 
@@ -325,10 +348,10 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.5rem;
-  font-size: 0.84rem;
-  font-weight: 500;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.6rem;
+  font-size: 0.88rem;
+  font-weight: 600;
   color: var(--text-secondary);
   transition: color 0.15s ease, background-color 0.15s ease;
   white-space: nowrap;
@@ -336,9 +359,9 @@ button {
 
 .nav-link:hover,
 .nav-link.active {
-  color: var(--accent-text);
+  color: var(--accent-teal);
   background-color: var(--bg-pill);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .nav-caret {
@@ -382,11 +405,11 @@ button {
 .dropdown-link:hover,
 .dropdown-link:focus-visible {
   background-color: var(--bg-pill);
-  color: var(--accent-text);
+  color: var(--accent-teal);
 }
 
 .dropdown-badge {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 600;
   padding: 0.1rem 0.4rem;
@@ -429,7 +452,7 @@ button {
   color: var(--accent-teal);
   padding: 0.1rem 0.38rem;
   border-radius: 999px;
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.7rem;
 }
 
@@ -494,17 +517,18 @@ button {
 }
 
 .hero-title {
-  font-family: "Newsreader", Georgia, serif;
-  font-size: clamp(2.1rem, 3.8vw, 3rem);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 3.8vw, 3.05rem);
+  font-weight: 700;
   line-height: 1.14;
-  letter-spacing: -0.02em;
-  margin-bottom: 0.75rem;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.85rem;
 }
 
 .highlight-name {
   color: var(--accent-text);
-  font-style: italic;
+  font-style: normal;
+  font-weight: 700;
 }
 
 .hero-subtitle {
@@ -540,11 +564,11 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent-text);
+  color: var(--accent-teal);
 }
 
 .badge {
@@ -566,13 +590,13 @@ button {
 .badge-teal {
   background-color: var(--bg-badge-teal);
   color: var(--accent-teal);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
 }
 
 .badge-neutral {
   background-color: var(--bg-badge-neutral);
   color: var(--text-secondary);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
 }
 
 .badge-outline {
@@ -586,11 +610,11 @@ button {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.72rem 1.25rem;
-  border-radius: 0.6rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  transition: background-color 0.18s ease, transform 0.15s ease, border-color 0.18s ease;
+  padding: 0.75rem 1.3rem;
+  border-radius: 0.75rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: background-color 0.18s ease, transform 0.15s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .btn:active {
@@ -600,6 +624,12 @@ button {
 .btn-primary {
   background-color: var(--accent-primary);
   color: #ffffff;
+  box-shadow: 0 6px 18px rgba(212, 65, 26, 0.22);
+}
+
+[data-theme="dark"] .btn-primary {
+  color: #0b151c;
+  box-shadow: 0 6px 18px rgba(255, 107, 66, 0.24);
 }
 
 [data-theme="contrast"] .btn-primary {
@@ -684,16 +714,16 @@ button {
 }
 
 .rank-level-num {
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--accent-text);
+  color: var(--accent-teal);
   display: block;
 }
 
 .rank-name-title {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.2;
@@ -782,7 +812,7 @@ button {
 }
 
 .pillar-title {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 600;
   margin: 0.4rem 0 0.55rem;
@@ -834,7 +864,7 @@ button {
 
 .hedging-direct {
   color: var(--status-error);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.78rem;
 }
 
@@ -849,8 +879,8 @@ button {
 
 .level-bar-wrapper {
   margin: 0.5rem 0 2rem;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-secondary-soft);
+  border: 1px solid var(--border-strong);
   border-radius: 1rem;
   padding: 0.75rem 1rem;
   display: flex;
@@ -923,9 +953,10 @@ button {
 }
 
 .section-title {
-  font-family: "Newsreader", Georgia, serif;
-  font-size: 1.65rem;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   margin-top: 0.2rem;
 }
 
@@ -956,16 +987,16 @@ button {
 .module-icon {
   width: 2.5rem;
   height: 2.5rem;
-  border-radius: 0.65rem;
-  background-color: var(--bg-badge-warm);
-  color: var(--accent-text);
+  border-radius: 0.7rem;
+  background-color: var(--bg-badge-teal);
+  color: var(--accent-teal);
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
 .module-title {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.3rem;
   font-weight: 600;
   margin-bottom: 0.4rem;
@@ -1057,13 +1088,13 @@ button {
 }
 
 .vocab-word {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 600;
 }
 
 .vocab-ipa {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--accent-teal);
 }
@@ -1077,8 +1108,8 @@ button {
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 50%;
-  background-color: var(--bg-pill);
-  color: var(--accent-text);
+  background-color: var(--bg-badge-teal);
+  color: var(--accent-teal);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1087,7 +1118,7 @@ button {
 }
 
 .icon-circle-btn:hover {
-  background-color: var(--bg-badge-warm);
+  background-color: var(--bg-pill);
   transform: scale(1.05);
 }
 
@@ -1159,7 +1190,7 @@ button {
 }
 
 .audio-time {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--text-muted);
 }
@@ -1191,9 +1222,9 @@ button {
 }
 
 .module-link {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--accent-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-teal);
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
@@ -1222,7 +1253,7 @@ button {
 }
 
 .theory-title {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 600;
   margin-bottom: 0.35rem;
@@ -1316,7 +1347,7 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 700;
   flex-shrink: 0;
@@ -1493,7 +1524,7 @@ button {
 }
 
 .ship-tagline {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-style: italic;
   font-size: 1.1rem;
   color: var(--accent-teal);
@@ -1517,7 +1548,7 @@ button {
 }
 
 .month-cal-title {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.3rem;
   font-weight: 600;
 }
@@ -1722,7 +1753,7 @@ button {
 }
 
 .literary-quote p {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-style: italic;
   font-size: 1.22rem;
   color: var(--text-secondary);
@@ -1737,10 +1768,11 @@ button {
 }
 
 .site-footer {
-  border-top: 1px solid var(--border-subtle);
-  padding: 1.65rem 0;
-  font-size: 0.78rem;
-  color: var(--text-muted);
+  background-color: var(--bg-secondary-soft);
+  border-top: 1px solid var(--border-strong);
+  padding: 1.75rem 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
 }
 
 .footer-inner {
@@ -1764,7 +1796,7 @@ button {
 }
 
 .footer-logo {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 0.98rem;
   color: var(--text-primary);
 }
@@ -1841,7 +1873,7 @@ button {
 }
 
 .hub-title {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.4rem;
   font-weight: 600;
 }
@@ -1868,7 +1900,7 @@ button {
 }
 
 .coming-soon-title {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 2rem;
   color: var(--accent-text);
 }
@@ -1951,13 +1983,13 @@ button {
 }
 
 .lesson-overview-num {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.85rem;
   color: var(--accent-text);
 }
 
 .lesson-overview-title {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.3rem;
   font-weight: 600;
 }
@@ -2023,7 +2055,7 @@ button {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.35rem;
   color: var(--text-primary);
 }
@@ -2037,7 +2069,7 @@ button {
   border-radius: 50%;
   background: var(--accent-primary);
   color: #fff;
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.85rem;
 }
 
@@ -2070,7 +2102,7 @@ button {
 }
 
 .letter-big {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.8rem;
   font-weight: 600;
   line-height: 1;
@@ -2084,7 +2116,7 @@ button {
 
 .letter-ipa,
 .ipa-cell {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.8rem;
   color: var(--text-muted);
 }
@@ -2120,7 +2152,7 @@ button {
 
 .letters-cell,
 .symbol-cell {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-weight: 600;
   font-size: 1rem;
   color: var(--text-primary);
@@ -2229,7 +2261,7 @@ button {
 }
 
 .email-example code {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 1.05rem;
   color: var(--text-primary);
 }
@@ -2260,7 +2292,7 @@ button {
 
 .spelling-output {
   min-height: 1.5rem;
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 1.05rem;
   color: var(--accent-text);
   word-break: break-word;
@@ -2302,7 +2334,7 @@ button {
 }
 
 .compare-big {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 2.6rem;
   font-weight: 600;
   line-height: 1;
@@ -2340,7 +2372,7 @@ button {
 }
 
 .quiz-title {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.45rem;
   color: var(--text-primary);
 }
@@ -2377,7 +2409,7 @@ button {
 
 .quiz-num {
   flex-shrink: 0;
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   color: var(--accent-text);
 }
 
@@ -2396,7 +2428,7 @@ button {
 
 .quiz-transcript span {
   margin-left: 0.5rem;
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   color: var(--text-primary);
 }
 
@@ -2543,13 +2575,13 @@ button {
 }
 
 .book-meta {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--accent-text);
 }
 
 .book-card-title {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.2rem;
   line-height: 1.25;
 }
@@ -2616,7 +2648,7 @@ button {
 }
 
 .story-en {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.22rem;
   line-height: 1.75;
   color: var(--text-primary);
@@ -2731,7 +2763,7 @@ button {
 }
 
 .lessons-category-title {
-  font-family: "Newsreader", serif;
+  font-family: var(--font-display);
   font-size: 1.65rem;
   font-weight: 600;
   color: var(--text-primary);
@@ -2783,7 +2815,7 @@ button {
   gap: 0.55rem;
   padding: 0.65rem 1.15rem;
   border-radius: 0.75rem;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.92rem;
   font-weight: 600;
   border: 1px solid transparent;
@@ -2821,7 +2853,7 @@ button {
 }
 
 .vocab-cat-count {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   background-color: var(--bg-pill);
   color: var(--text-secondary);
@@ -2855,7 +2887,7 @@ button {
   width: 100%;
   padding: 0.6rem 0.85rem 0.6rem 2.25rem;
   font-size: 0.9rem;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-sans);
   color: var(--text-primary);
   background-color: var(--bg-pill);
   border: 1px solid var(--border-subtle);
@@ -2980,7 +3012,7 @@ button {
 }
 
 .flashcard-number {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 700;
   color: var(--accent-text);
@@ -3060,7 +3092,7 @@ button {
 }
 
 .flashcard-title {
-  font-family: "Newsreader", serif;
+  font-family: var(--font-display);
   font-size: 1.4rem;
   font-weight: 600;
   color: var(--text-primary);
@@ -3129,7 +3161,7 @@ button {
 }
 
 .flashcard-back-title {
-  font-family: "Newsreader", serif;
+  font-family: var(--font-display);
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--text-primary);
@@ -3158,7 +3190,7 @@ button {
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -3511,7 +3543,7 @@ body {
 }
 
 .book-toc-label {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -3562,7 +3594,7 @@ body {
 }
 
 .story-h2 {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.55rem;
   line-height: 1.3;
   color: var(--text-primary);
@@ -3573,7 +3605,7 @@ body {
 }
 
 .story-h3 {
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-sans);
   font-size: 1.12rem;
   font-weight: 700;
   color: var(--accent-text);
@@ -3679,7 +3711,7 @@ body {
 }
 
 .extra-vocab-word {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--text-primary);
@@ -3804,17 +3836,17 @@ a.social-collab-card:focus-visible {
 
 .social-platform-tag {
   display: block;
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--accent-text);
+  color: var(--accent-teal);
 }
 
 .social-card-title {
   margin: 0.1rem 0 0;
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.28rem;
   line-height: 1.2;
   color: var(--text-primary);
@@ -3850,7 +3882,7 @@ a.social-collab-card:focus-visible {
   background: var(--bg-pill);
   border: 1px solid var(--border-strong);
   color: var(--text-primary);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.76rem;
   text-decoration: none;
   word-break: break-all;
@@ -3886,7 +3918,7 @@ a.social-collab-card:focus-visible {
 
 .companion-game-title {
   margin: 0.1rem 0 0;
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.2rem;
   color: var(--text-primary);
 }
@@ -3919,7 +3951,7 @@ a.social-collab-card:focus-visible {
 }
 
 .dictation-cloze-box {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.32rem;
   line-height: 1.65;
   padding: 1.1rem 1.25rem;
@@ -3935,7 +3967,7 @@ a.social-collab-card:focus-visible {
   padding: 0.1rem 0.65rem;
   margin: 0 0.2rem;
   border-radius: 8px;
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 1.02rem;
   font-weight: 700;
   text-align: center;
@@ -3976,7 +4008,7 @@ a.social-collab-card:focus-visible {
   border: 1.5px solid var(--border-strong);
   background: var(--bg-surface);
   color: var(--text-primary);
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.96rem;
 }
 
@@ -4009,7 +4041,7 @@ a.social-collab-card:focus-visible {
   background: var(--bg-pill);
   border: 1.5px solid var(--border-strong);
   color: var(--text-primary);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
@@ -4060,13 +4092,13 @@ a.social-collab-card:focus-visible {
 
 .dialogue-speaker-text {
   margin: 0;
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.18rem;
   line-height: 1.6;
 }
 
 .dialogue-speaker-text.is-hidden {
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.92rem;
   font-style: italic;
   color: var(--text-secondary);
@@ -4130,7 +4162,7 @@ a.social-collab-card:focus-visible {
 }
 
 .spanglish-ratio-badge {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 600;
   padding: 0.24rem 0.65rem;
@@ -4147,7 +4179,7 @@ a.social-collab-card:focus-visible {
 }
 
 .spanglish-meter-label {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 600;
   color: var(--text-muted);
@@ -4222,7 +4254,7 @@ a.social-collab-card:focus-visible {
 
 .lv-reading-headline {
   margin: 0;
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.45rem;
   color: var(--text-primary);
 }
@@ -4231,7 +4263,7 @@ a.social-collab-card:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.12rem;
   line-height: 1.72;
   color: var(--text-primary);
@@ -4281,7 +4313,7 @@ a.social-collab-card:focus-visible {
 }
 
 .lv-glossary-ipa {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 400;
   color: var(--text-muted);
@@ -4339,7 +4371,7 @@ a.social-collab-card:focus-visible {
 
 .lv-expr-term {
   margin: 0;
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.35rem;
   color: var(--text-primary);
 }
@@ -4364,7 +4396,7 @@ a.social-collab-card:focus-visible {
   padding: 0.65rem 0.85rem;
   border-radius: 10px;
   background: var(--bg-pill);
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-style: italic;
   font-size: 0.98rem;
   color: var(--accent-text);
@@ -4475,7 +4507,7 @@ a.social-collab-card:focus-visible {
   background: var(--bg-surface);
   border: 1.5px solid var(--border-strong);
   color: var(--text-primary);
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.95rem;
   font-weight: 600;
   cursor: grab;
@@ -4557,7 +4589,7 @@ a.social-collab-card:focus-visible {
 
 .doc-artifact-type {
   display: block;
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -4566,13 +4598,13 @@ a.social-collab-card:focus-visible {
 
 .doc-artifact-title {
   margin: 0.15rem 0 0;
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.4rem;
   color: var(--text-primary);
 }
 
 .doc-code-tag {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.78rem;
   padding: 0.25rem 0.65rem;
   border-radius: 8px;
@@ -4582,7 +4614,7 @@ a.social-collab-card:focus-visible {
 }
 
 .doc-approved-stamp {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.82rem;
   font-weight: 700;
   padding: 0.3rem 0.75rem;
@@ -4610,7 +4642,7 @@ a.social-collab-card:focus-visible {
 }
 
 .doc-field-label {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -4635,7 +4667,7 @@ a.social-collab-card:focus-visible {
   background: var(--bg-surface);
   border: 2px dashed var(--accent-primary);
   color: var(--accent-text);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
@@ -4684,7 +4716,7 @@ a.social-collab-card:focus-visible {
 }
 
 .proofread-sender {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.8rem;
   color: var(--text-muted);
 }
@@ -4714,7 +4746,7 @@ a.social-collab-card:focus-visible {
   border: 1.5px solid transparent;
   background: transparent;
   color: var(--text-primary);
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.22rem;
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease;
@@ -4782,7 +4814,7 @@ a.social-collab-card:focus-visible {
   background: var(--bg-surface);
   border: 1.5px solid var(--border-strong);
   color: var(--text-primary);
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
@@ -4997,7 +5029,7 @@ a.social-collab-card:focus-visible {
 }
 
 .port-visits-pill strong {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.9rem;
   color: var(--accent-text);
 }
@@ -5030,7 +5062,7 @@ a.social-collab-card:focus-visible {
 }
 
 .updates-stat-label {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -5038,7 +5070,7 @@ a.social-collab-card:focus-visible {
 }
 
 .updates-stat-val {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.75rem;
   font-weight: 600;
   color: var(--accent-text);
@@ -5179,14 +5211,14 @@ a.social-collab-card:focus-visible {
 }
 
 .commit-date {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.8rem;
   color: var(--text-muted);
 }
 
 .commit-title {
   margin: 0.1rem 0 0;
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.3rem;
   line-height: 1.3;
   color: var(--text-primary);
@@ -5217,7 +5249,7 @@ a.social-collab-card:focus-visible {
 }
 
 .commit-sha-pill {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 600;
   padding: 0.25rem 0.65rem;
@@ -5364,7 +5396,7 @@ a.social-collab-card:focus-visible {
   border: none;
   background: transparent;
   color: var(--text-secondary);
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
@@ -5509,7 +5541,7 @@ a.social-collab-card:focus-visible {
 }
 
 .kitchen-inspector-empty h3 {
-  font-family: "Newsreader", serif;
+  font-family: var(--font-display);
   font-size: 1.35rem;
   margin: 0 0 0.5rem;
   color: var(--text-primary);
@@ -5548,7 +5580,7 @@ a.social-collab-card:focus-visible {
 }
 
 .kitchen-word-en {
-  font-family: "Newsreader", serif;
+  font-family: var(--font-display);
   font-size: 1.55rem;
   font-weight: 600;
   color: var(--text-primary);
@@ -5563,7 +5595,7 @@ a.social-collab-card:focus-visible {
 }
 
 .kitchen-ipa {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.82rem;
   color: var(--accent-text);
   margin: 0.25rem 0 0.2rem;
@@ -5670,7 +5702,7 @@ a.social-collab-card:focus-visible {
 }
 
 .kitchen-quiz-target-word {
-  font-family: "Newsreader", serif;
+  font-family: var(--font-display);
   font-size: 1.7rem;
   margin: 0;
   color: var(--text-primary);
@@ -5721,7 +5753,7 @@ a.social-collab-card:focus-visible {
 }
 
 .kitchen-chips-header h4 {
-  font-family: "Newsreader", serif;
+  font-family: var(--font-display);
   font-size: 1.1rem;
   margin: 0;
   color: var(--text-primary);
@@ -5747,7 +5779,7 @@ a.social-collab-card:focus-visible {
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-pill);
   color: var(--text-secondary);
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
@@ -5797,7 +5829,7 @@ a.social-collab-card:focus-visible {
   border: 1.5px solid var(--border-strong);
   background-color: var(--bg-surface);
   color: var(--text-primary);
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.9rem;
 }
 
@@ -5850,7 +5882,7 @@ a.social-collab-card:focus-visible {
 }
 
 .scene-list-hint-box code {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.86rem;
   font-weight: 700;
   color: var(--accent-text);
@@ -5910,7 +5942,7 @@ a.social-collab-card:focus-visible {
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-surface);
   color: var(--text-primary);
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.83rem;
   cursor: pointer;
   transition: border-color 0.15s ease, background-color 0.15s ease;
@@ -5926,7 +5958,7 @@ a.social-collab-card:focus-visible {
 }
 
 .scene-listed-num {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--text-muted);
 }
@@ -5935,4 +5967,294 @@ a.social-collab-card:focus-visible {
   color: var(--text-secondary);
   font-size: 0.79rem;
   margin-left: auto;
+}
+
+
+/* ==========================================================================
+   Port Full-Viewport Hero (index.html) & Below-the-Fold Scroll Flow
+   Strictly scoped to .port-hero so inner pages keep compact .hero-section
+   ========================================================================== */
+
+.port-hero {
+  position: relative;
+  min-height: calc(100vh - var(--header-height, 4.65rem));
+  min-height: calc(100svh - var(--header-height, 4.65rem));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 10% 14%, rgba(3, 88, 112, 0.08) 0%, transparent 46%),
+    radial-gradient(circle at 88% 82%, rgba(212, 65, 26, 0.06) 0%, transparent 42%),
+    var(--bg-page);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+[data-theme="dark"] .port-hero {
+  background:
+    radial-gradient(circle at 12% 16%, rgba(86, 203, 232, 0.1) 0%, transparent 48%),
+    radial-gradient(circle at 86% 82%, rgba(255, 107, 66, 0.08) 0%, transparent 42%),
+    var(--bg-page);
+}
+
+[data-theme="contrast"] .port-hero {
+  background: var(--bg-page);
+}
+
+.port-hero-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: clamp(2rem, 4.5vh, 3.5rem);
+  padding-bottom: clamp(1.35rem, 3vh, 2.25rem);
+  gap: 2rem;
+}
+
+.port-hero-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+}
+
+.port-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.port-hero .hero-title {
+  font-size: clamp(2.3rem, 4.3vw, 3.55rem);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.port-hero .hero-subtitle {
+  font-size: clamp(1rem, 1.35vw, 1.12rem);
+  line-height: 1.65;
+  max-width: 600px;
+  margin-bottom: 1.65rem;
+}
+
+.port-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.65rem;
+}
+
+.port-hero-pillars {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.port-hero-pillar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.82rem;
+  border-radius: 999px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-card);
+}
+
+/* Right Column: 30% Ocean Teal Structural Voyage Card */
+.port-hero-showcase {
+  width: 100%;
+}
+
+.port-compass-card {
+  background: var(--bg-card-gradient);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 1.5rem;
+  padding: 1.65rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.port-compass-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.port-compass-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 0.9rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 0.3rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.port-compass-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-teal);
+}
+
+.port-compass-title {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.port-route-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.port-route-step {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.72rem 0.9rem;
+  border-radius: 0.9rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.port-route-step.is-highlight {
+  border-color: var(--accent-primary);
+  background-color: var(--bg-surface);
+}
+
+.port-route-icon {
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.port-compass-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.port-quick-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.58rem 0.7rem;
+  border-radius: 0.7rem;
+  background-color: var(--btn-dark-bg);
+  color: var(--btn-dark-text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: background-color 0.16s ease, transform 0.15s ease;
+}
+
+.port-quick-link:hover,
+.port-quick-link:focus-visible {
+  background-color: var(--btn-dark-hover);
+  transform: translateY(-1px);
+}
+
+/* Bottom Scroll-Down Cue */
+.port-scroll-cue {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-teal);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.port-scroll-cue:hover,
+.port-scroll-cue:focus-visible {
+  border-color: var(--accent-primary);
+  color: var(--accent-text);
+  transform: translateY(2px);
+}
+
+.port-scroll-arrow {
+  display: inline-block;
+  animation: portScrollBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes portScrollBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .port-scroll-arrow {
+    animation: none;
+  }
+}
+
+/* Below-the-Fold Sections & Sticky-Header Scroll Margins */
+.port-below-fold {
+  padding-top: 3.25rem;
+}
+
+#community-section,
+#crew-ranks-section,
+#modules-section,
+#resources-section {
+  scroll-margin-top: calc(var(--header-height, 4.65rem) + 1.25rem);
+}
+
+@media (max-width: 960px) {
+  .port-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .port-hero-inner {
+    padding-top: 1.75rem;
+    padding-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 8.5rem;
+  }
+
+  .port-hero .hero-title {
+    font-size: clamp(1.9rem, 6.8vw, 2.55rem);
+  }
+
+  .port-compass-card {
+    padding: 1.25rem;
+  }
+
+  .port-compass-links {
+    grid-template-columns: 1fr;
+  }
 }
