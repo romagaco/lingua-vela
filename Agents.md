@@ -38,6 +38,8 @@ Goal: make language learning accessible and easy to contribute to.
 │   ├── practice-builder.js       # Interactive Drag-and-Drop Builder & Document Lab renderer
 │   ├── practice-realworld-data.js # Data for Click-to-Fix Error Detective & Register Sorter (a0–c2)
 │   ├── practice-realworld.js     # Interactive Proofreading & Tone/Register Sorter renderer
+│   ├── roleplay-data.js          # 12 multi-turn Mock Call, Roleplay & Interview scenarios + 6 STAR Coach drills
+│   ├── roleplay-studio.js        # Voice-first Mock Call, Roleplay & Interview STAR Coach engine (Web Speech API + MediaRecorder)
 │   ├── updates.js           # Live GitHub commits & modern changelog timeline renderer
 │   ├── vocabulary-animals.js # Animals flashcards (40 animals, click-to-reveal)
 │   ├── vocabulary-ocean.js   # Ocean & Marine Life flashcards (30 cards, click-to-reveal)
@@ -61,6 +63,7 @@ Goal: make language learning accessible and easy to contribute to.
 │   ├── listening.html       # Listening (Pre A/A0 - C2)
 │   ├── builder.html         # Real-World Message Builder (Drag & Drop) & Live Document Lab (Pre A/A0 - C2)
 │   ├── real-world.html      # Real-World Error Detective (Click-to-Fix) & Tone/Register Sorter (Pre A/A0 - C2)
+│   ├── roleplay.html        # Voice-First Mock Call, Roleplay & Job Interview STAR Coach Studio (A0–C2)
 │   ├── books.html           # Extensive readings, not by level (coming soon)
 │   ├── updates.html         # Live GitHub commits & feature changelog timeline
 │   └── ship.html            # My Ship (User profile, Competences & Streaks)
