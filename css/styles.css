@@ -7554,3 +7554,94 @@ a.social-collab-card:focus-visible {
     flex-direction: column;
   }
 }
+
+
+/* ==========================================================================
+   Unified My Ship Progress & JSON Backup/Restore (js/ship-sync.js)
+   ========================================================================== */
+.ship-sync-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.ship-sync-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.ship-sync-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.ship-import-label {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ship-sync-status {
+  margin: 0;
+  padding: 0.65rem 0.95rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ship-sync-status.is-success {
+  background: var(--status-success-bg);
+  color: var(--status-success);
+}
+
+.ship-sync-status.is-error {
+  background: var(--status-error-bg);
+  color: var(--status-error);
+}
+
+.ship-sync-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 0.85rem;
+}
+
+.ship-sync-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.3rem;
+  padding: 1rem 0.85rem;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary-soft);
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.ship-sync-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-teal);
+}
+
+.ship-sync-icon {
+  font-size: 1.55rem;
+}
+
+.ship-sync-val {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--accent-teal);
+}
+
+.ship-sync-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}

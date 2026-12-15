@@ -16,6 +16,8 @@ Goal: make language learning accessible and easy to contribute to.
 ## Project Structure
 /
 ├── index.html               # Port — Main entry point
+├── manifest.json            # PWA web app manifest
+├── sw.js                    # Offline-capable PWA Service Worker (network-first)
 ├── logo.png                 # LinguaVela logo
 ├── css/
 │   └── styles.css           # Global styles & accessibility themes
@@ -40,6 +42,7 @@ Goal: make language learning accessible and easy to contribute to.
 │   ├── practice-realworld.js     # Interactive Proofreading & Tone/Register Sorter renderer
 │   ├── roleplay-data.js          # 12 multi-turn Mock Call, Roleplay & Interview scenarios + 6 STAR Coach drills
 │   ├── roleplay-studio.js        # Voice-first Mock Call, Roleplay & Interview STAR Coach engine (Web Speech API + MediaRecorder)
+│   ├── ship-sync.js              # Unified My Ship progress aggregator & JSON export/import backup
 │   ├── updates.js           # Live GitHub commits & modern changelog timeline renderer
 │   ├── vocabulary-animals.js # Animals flashcards (40 animals, click-to-reveal)
 │   ├── vocabulary-ocean.js   # Ocean & Marine Life flashcards (30 cards, click-to-reveal)
@@ -67,6 +70,8 @@ Goal: make language learning accessible and easy to contribute to.
 │   ├── books.html           # Extensive readings, not by level (coming soon)
 │   ├── updates.html         # Live GitHub commits & feature changelog timeline
 │   └── ship.html            # My Ship (User profile, Competences & Streaks)
+├── scripts/
+│   └── check.js             # Automated Bun health check (syntax, links, i18n parity, cache versions)
 ├── AGENTS.md
 ├── README.md
 └── package.json             # Only if needed for Bun scripts
@@ -83,6 +88,9 @@ Keep the structure flat and simple. Avoid creating unnecessary folders.
   `bunx serve .`  
   or  
   `bun --hot index.html` (if using Bun's hot reload)
+
+- Run project health checks (syntax, links, i18n parity, cache-busting):  
+  `bun scripts/check.js`
 
 - Open the project:  
   Just open `index.html` in the browser for the simplest workflow.

@@ -619,8 +619,8 @@
           "Infographic with the Starter level foundations. These lessons cover the 'Alphabet & Phonetics' topic and apply the recommended routine."
         )}</p>
       </header>
-      <a href="../resources/Pre-A1_Starter_English_Guide.png" target="_blank" rel="noopener" class="resource-figure">
-        <img src="../resources/Pre-A1_Starter_English_Guide.png" loading="lazy"
+      <a href="../resources/Pre-A1_Starter_English_Guide.jpg" target="_blank" rel="noopener" class="resource-figure">
+        <img src="../resources/Pre-A1_Starter_English_Guide.jpg" loading="lazy"
           alt="${L(
             "Infografía Pre-A1 Starter English: temas esenciales (alfabeto y fonética, saludos, vocabulario, verbo to be, artículos y plurales), rutina de estudio recomendada y ejercicios prácticos.",
             "Pre-A1 Starter English infographic: core topics (alphabet and phonetics, greetings, vocabulary, verb to be, articles and plurals), recommended study routine, and practical drills."

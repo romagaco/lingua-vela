@@ -5087,4 +5087,17 @@ document.addEventListener("DOMContentLoaded", () => {
   if (pageType === "vocabulary") initVocabPage();
   if (pageType === "listening") initListeningPage();
   if (pageType === "ship") initShipPage();
+
+  // Register lightweight PWA Service Worker on HTTP(S) origins only
+  if (
+    "serviceWorker" in navigator &&
+    (window.location.protocol === "https:" ||
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1")
+  ) {
+    const swPath = pageType === "port" ? "./sw.js" : "../sw.js";
+    navigator.serviceWorker.register(swPath).catch(() => {
+      // Ignore registration errors in restricted/offline preview environments
+    });
+  }
 });

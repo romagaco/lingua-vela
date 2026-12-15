@@ -19,6 +19,9 @@
 
   // Bundled fallback snapshot synced from git log (used immediately & when offline)
   const FALLBACK_COMMITS = [
+    { sha: "local-03", date: "2026-12-15", author: "roberto", message: "Add unified My Ship progress sync, JSON backup & PWA offline support", body: "Unified progress dashboard aggregating all 18 localStorage modules, 1-click JSON Export/Import backup, PWA manifest + Service Worker, and automated Bun health checks." },
+    { sha: "local-02", date: "2026-12-15", author: "roberto", message: "Add Voice-First Mock Call, Roleplay & Interview STAR Coach Studio", body: "12 multi-turn branching scenarios (Day-to-Day, Job Interviews, Mock Phone Calls, Travel & Help) with Web Speech API STT/TTS, optional timer, tap/type fallback, and 6 MediaRecorder STAR interview drills." },
+    { sha: "local-01", date: "2026-12-01", author: "roberto", message: "Add CEFR Exams & Diagnostic Placement Studio", body: "Interactive exams module across CEFR levels with instant scoring and progress persistence." },
     { sha: "2832b06", date: "2026-11-27", author: "roberto", message: "Add real-world English practice labs", body: "Drag-and-Drop Message Builder, Live Document & Form Lab, Click-to-Fix Error Detective, and 3-zone Tone & Register Sorter across Pre-A1 to C2." },
     { sha: "2e9c406", date: "2026-11-27", author: "roberto", message: "Add progressive immersion and level sections", body: "Progressive Spanglish-to-English immersion engine (15% EN to 100% EN) plus 3 new interactive sections per level: Reading Capsule, Expressions & False Friends, and Situational Roleplay." },
     { sha: "2dac046", date: "2026-11-22", author: "roberto", message: "Add interactive listening practice sections", body: "Added 70 Micro-Dictation & Connected Speech Cloze exercises and 70 Interactive Dialogue challenges." },
