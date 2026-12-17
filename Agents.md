@@ -57,7 +57,17 @@ Goal: make language learning accessible and easy to contribute to.
 │   ├── vocabulary-bedroom.js      # Interactive Bedroom SVG scene (26 clickable objects)
 │   ├── vocabulary-gym.js          # Interactive Gym SVG scene (26 clickable objects)
 │   ├── vocabulary-motor.js        # Interactive Car Engine / Motor SVG scene (24 clickable parts)
-│   └── vocabulary-safari.js       # Interactive Safari SVG scene (24 clickable & listable animals)
+│   ├── vocabulary-safari.js       # Interactive Safari SVG scene (24 clickable & listable animals)
+│   ├── vocabulary-body.js         # Interactive Human Body Parts SVG scene (26 parts — face & full body)
+│   ├── vocabulary-skeleton.js     # Interactive Human Skeleton SVG scene (22 bones)
+│   ├── vocabulary-muscles.js      # Interactive Human Muscles SVG scene (20 muscles — front & back)
+│   ├── vocabulary-organs.js       # Interactive Internal Human Organs SVG scene (18 organs)
+│   ├── vocabulary-baby-room.js    # Interactive Baby's Room / Nursery SVG scene (24 items)
+│   ├── vocabulary-supermarket.js  # Interactive Supermarket / Grocery Store SVG scene (24 items)
+│   ├── vocabulary-hospital.js     # Interactive Hospital & Clinic SVG scene (22 items)
+│   ├── vocabulary-classroom.js    # Interactive Classroom & School SVG scene (24 items)
+│   ├── vocabulary-airport.js      # Interactive Airport & Airplane SVG scene (22 items)
+│   └── vocabulary-workshop.js     # Interactive Workshop & Tools SVG scene (24 items)
 ├── assets/                  # Images, icons, audio, etc.
 ├── pages/                   # Separate HTML pages (top nav: Port, Lessons, Practice, Books, My Ship)
 │   ├── lessons.html         # Lessons hub — categories & large icon menu of the 7 levels

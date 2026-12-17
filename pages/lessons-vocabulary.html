@@ -249,6 +249,146 @@
         <span class="vocab-cat-name" data-i18n="catSafari">Safari</span>
         <span class="vocab-cat-count" id="safari-total-badge">24</span>
       </button>
+
+      <button
+        type="button"
+        class="vocab-cat-btn vocab-cat-btn-interactive"
+        role="tab"
+        aria-selected="false"
+        aria-controls="body-panel"
+        id="tab-body"
+        data-vocab-tab="body"
+      >
+        <span class="vocab-cat-icon" aria-hidden="true">🧍</span>
+        <span class="vocab-cat-name" data-i18n="catBody">Cuerpo Humano</span>
+        <span class="vocab-cat-count" id="body-total-badge">26</span>
+      </button>
+
+      <button
+        type="button"
+        class="vocab-cat-btn vocab-cat-btn-interactive"
+        role="tab"
+        aria-selected="false"
+        aria-controls="skeleton-panel"
+        id="tab-skeleton"
+        data-vocab-tab="skeleton"
+      >
+        <span class="vocab-cat-icon" aria-hidden="true">🦴</span>
+        <span class="vocab-cat-name" data-i18n="catSkeleton">Esqueleto</span>
+        <span class="vocab-cat-count" id="skeleton-total-badge">22</span>
+      </button>
+
+      <button
+        type="button"
+        class="vocab-cat-btn vocab-cat-btn-interactive"
+        role="tab"
+        aria-selected="false"
+        aria-controls="muscles-panel"
+        id="tab-muscles"
+        data-vocab-tab="muscles"
+      >
+        <span class="vocab-cat-icon" aria-hidden="true">💪</span>
+        <span class="vocab-cat-name" data-i18n="catMuscles">Músculos</span>
+        <span class="vocab-cat-count" id="muscles-total-badge">20</span>
+      </button>
+
+      <button
+        type="button"
+        class="vocab-cat-btn vocab-cat-btn-interactive"
+        role="tab"
+        aria-selected="false"
+        aria-controls="organs-panel"
+        id="tab-organs"
+        data-vocab-tab="organs"
+      >
+        <span class="vocab-cat-icon" aria-hidden="true">🫀</span>
+        <span class="vocab-cat-name" data-i18n="catOrgans">Órganos</span>
+        <span class="vocab-cat-count" id="organs-total-badge">18</span>
+      </button>
+
+      <button
+        type="button"
+        class="vocab-cat-btn vocab-cat-btn-interactive"
+        role="tab"
+        aria-selected="false"
+        aria-controls="baby-room-panel"
+        id="tab-baby-room"
+        data-vocab-tab="baby-room"
+      >
+        <span class="vocab-cat-icon" aria-hidden="true">👶</span>
+        <span class="vocab-cat-name" data-i18n="catBabyRoom">Cuarto del Bebé</span>
+        <span class="vocab-cat-count" id="baby-room-total-badge">24</span>
+      </button>
+
+      <button
+        type="button"
+        class="vocab-cat-btn vocab-cat-btn-interactive"
+        role="tab"
+        aria-selected="false"
+        aria-controls="supermarket-panel"
+        id="tab-supermarket"
+        data-vocab-tab="supermarket"
+      >
+        <span class="vocab-cat-icon" aria-hidden="true">🛒</span>
+        <span class="vocab-cat-name" data-i18n="catSupermarket">Supermercado</span>
+        <span class="vocab-cat-count" id="supermarket-total-badge">24</span>
+      </button>
+
+      <button
+        type="button"
+        class="vocab-cat-btn vocab-cat-btn-interactive"
+        role="tab"
+        aria-selected="false"
+        aria-controls="hospital-panel"
+        id="tab-hospital"
+        data-vocab-tab="hospital"
+      >
+        <span class="vocab-cat-icon" aria-hidden="true">🏥</span>
+        <span class="vocab-cat-name" data-i18n="catHospital">Hospital</span>
+        <span class="vocab-cat-count" id="hospital-total-badge">22</span>
+      </button>
+
+      <button
+        type="button"
+        class="vocab-cat-btn vocab-cat-btn-interactive"
+        role="tab"
+        aria-selected="false"
+        aria-controls="classroom-panel"
+        id="tab-classroom"
+        data-vocab-tab="classroom"
+      >
+        <span class="vocab-cat-icon" aria-hidden="true">🏫</span>
+        <span class="vocab-cat-name" data-i18n="catClassroom">Salón de Clases</span>
+        <span class="vocab-cat-count" id="classroom-total-badge">24</span>
+      </button>
+
+      <button
+        type="button"
+        class="vocab-cat-btn vocab-cat-btn-interactive"
+        role="tab"
+        aria-selected="false"
+        aria-controls="airport-panel"
+        id="tab-airport"
+        data-vocab-tab="airport"
+      >
+        <span class="vocab-cat-icon" aria-hidden="true">✈️</span>
+        <span class="vocab-cat-name" data-i18n="catAirport">Aeropuerto</span>
+        <span class="vocab-cat-count" id="airport-total-badge">22</span>
+      </button>
+
+      <button
+        type="button"
+        class="vocab-cat-btn vocab-cat-btn-interactive"
+        role="tab"
+        aria-selected="false"
+        aria-controls="workshop-panel"
+        id="tab-workshop"
+        data-vocab-tab="workshop"
+      >
+        <span class="vocab-cat-icon" aria-hidden="true">🧰</span>
+        <span class="vocab-cat-name" data-i18n="catWorkshop">Taller y Herramientas</span>
+        <span class="vocab-cat-count" id="workshop-total-badge">24</span>
+      </button>
     </nav>
 
     <!-- 1. Animals Section & Interactive Flashcards -->
@@ -426,6 +566,56 @@
       <div id="safari-interactive-root"></div>
     </section>
 
+    <!-- 11. Interactive Human Body Parts Visual Scene -->
+    <section id="body-panel" class="vocab-panel" role="tabpanel" aria-labelledby="tab-body" hidden>
+      <div id="body-interactive-root"></div>
+    </section>
+
+    <!-- 12. Interactive Human Skeleton Visual Scene -->
+    <section id="skeleton-panel" class="vocab-panel" role="tabpanel" aria-labelledby="tab-skeleton" hidden>
+      <div id="skeleton-interactive-root"></div>
+    </section>
+
+    <!-- 13. Interactive Human Muscles Visual Scene -->
+    <section id="muscles-panel" class="vocab-panel" role="tabpanel" aria-labelledby="tab-muscles" hidden>
+      <div id="muscles-interactive-root"></div>
+    </section>
+
+    <!-- 14. Interactive Internal Human Organs Visual Scene -->
+    <section id="organs-panel" class="vocab-panel" role="tabpanel" aria-labelledby="tab-organs" hidden>
+      <div id="organs-interactive-root"></div>
+    </section>
+
+    <!-- 15. Interactive Baby's Room (Nursery) Visual Scene -->
+    <section id="baby-room-panel" class="vocab-panel" role="tabpanel" aria-labelledby="tab-baby-room" hidden>
+      <div id="baby-room-interactive-root"></div>
+    </section>
+
+    <!-- 16. Interactive Supermarket Visual Scene -->
+    <section id="supermarket-panel" class="vocab-panel" role="tabpanel" aria-labelledby="tab-supermarket" hidden>
+      <div id="supermarket-interactive-root"></div>
+    </section>
+
+    <!-- 17. Interactive Hospital & Clinic Visual Scene -->
+    <section id="hospital-panel" class="vocab-panel" role="tabpanel" aria-labelledby="tab-hospital" hidden>
+      <div id="hospital-interactive-root"></div>
+    </section>
+
+    <!-- 18. Interactive Classroom Visual Scene -->
+    <section id="classroom-panel" class="vocab-panel" role="tabpanel" aria-labelledby="tab-classroom" hidden>
+      <div id="classroom-interactive-root"></div>
+    </section>
+
+    <!-- 19. Interactive Airport Visual Scene -->
+    <section id="airport-panel" class="vocab-panel" role="tabpanel" aria-labelledby="tab-airport" hidden>
+      <div id="airport-interactive-root"></div>
+    </section>
+
+    <!-- 20. Interactive Workshop & Tools Visual Scene -->
+    <section id="workshop-panel" class="vocab-panel" role="tabpanel" aria-labelledby="tab-workshop" hidden>
+      <div id="workshop-interactive-root"></div>
+    </section>
+
     <!-- Bottom Navigation -->
     <div style="margin: 2.5rem 0 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
       <a href="lessons.html" class="btn btn-dark" data-i18n="backToLessons">← Volver a Lecciones</a>
@@ -464,6 +654,16 @@
   <script src="../js/vocabulary-gym.js" defer></script>
   <script src="../js/vocabulary-motor.js" defer></script>
   <script src="../js/vocabulary-safari.js" defer></script>
+  <script src="../js/vocabulary-body.js" defer></script>
+  <script src="../js/vocabulary-skeleton.js" defer></script>
+  <script src="../js/vocabulary-muscles.js" defer></script>
+  <script src="../js/vocabulary-organs.js" defer></script>
+  <script src="../js/vocabulary-baby-room.js" defer></script>
+  <script src="../js/vocabulary-supermarket.js" defer></script>
+  <script src="../js/vocabulary-hospital.js" defer></script>
+  <script src="../js/vocabulary-classroom.js" defer></script>
+  <script src="../js/vocabulary-airport.js" defer></script>
+  <script src="../js/vocabulary-workshop.js" defer></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const tabs = Array.from(document.querySelectorAll("[data-vocab-tab]"));
@@ -478,6 +678,16 @@
         gym: document.getElementById("gym-panel"),
         motor: document.getElementById("motor-panel"),
         safari: document.getElementById("safari-panel"),
+        body: document.getElementById("body-panel"),
+        skeleton: document.getElementById("skeleton-panel"),
+        muscles: document.getElementById("muscles-panel"),
+        organs: document.getElementById("organs-panel"),
+        "baby-room": document.getElementById("baby-room-panel"),
+        supermarket: document.getElementById("supermarket-panel"),
+        hospital: document.getElementById("hospital-panel"),
+        classroom: document.getElementById("classroom-panel"),
+        airport: document.getElementById("airport-panel"),
+        workshop: document.getElementById("workshop-panel"),
       };
 
       function activateTab(tabKey, updateUrl = true) {
