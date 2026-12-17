@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
+  <defs>
+    <linearGradient id="rainBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="warmWin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fdba74"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#rainBg)"/>
+    <!-- Rain streaks -->
+    <g stroke="#94a3b8" stroke-width="3" opacity="0.45" stroke-linecap="round">
+      <line x1="70" y1="30" x2="50" y2="95"/><line x1="150" y1="15" x2="130" y2="80"/>
+      <line x1="650" y1="40" x2="630" y2="105"/><line x1="730" y1="20" x2="710" y2="85"/>
+      <line x1="80" y1="470" x2="60" y2="535"/><line x1="720" y1="450" x2="700" y2="515"/>
+    </g>
+    <!-- Bakery Window -->
+    <rect x="130" y="130" width="540" height="390" rx="22" fill="#78350f"/>
+    <rect x="152" y="152" width="496" height="346" rx="14" fill="url(#warmWin)"/>
+    <!-- Awning -->
+    <path d="M105 145 L695 145 L675 205 L125 205 Z" fill="#b91c1c"/>
+    <g fill="#fef2f2">
+      <rect x="170" y="145" width="55" height="60"/>
+      <rect x="285" y="145" width="55" height="60"/>
+      <rect x="400" y="145" width="55" height="60"/>
+      <rect x="515" y="145" width="55" height="60"/>
+      <rect x="625" y="145" width="45" height="60"/>
+    </g>
+    <!-- Wooden Display Shelf -->
+    <rect x="170" y="410" width="460" height="22" rx="6" fill="#92400e"/>
+    <!-- Bread Loaves & Croissants -->
+    <ellipse cx="265" cy="390" rx="62" ry="34" fill="#d97706"/>
+    <path d="M235 370 Q255 390 238 408 M265 365 Q285 388 268 410 M295 370 Q315 390 298 408" stroke="#fef3c7" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <!-- Croissant -->
+    <path d="M380 400 Q425 345 470 400 Q425 382 380 400 Z" fill="#f59e0b" stroke="#b45309" stroke-width="4"/>
+    <!-- Hot Cocoa Mug -->
+    <g transform="translate(520,342)">
+      <rect x="0" y="18" width="54" height="50" rx="10" fill="#dc2626"/>
+      <path d="M54 28 C72 28 72 56 54 56" fill="none" stroke="#dc2626" stroke-width="7"/>
+      <path d="M16 10 Q10 -4 20 -16 M34 10 Q28 -4 38 -16" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.85"/>
+    </g>
+    <!-- Hanging Lamp -->
+    <line x1="400" y1="205" x2="400" y2="255" stroke="#451a03" stroke-width="4"/>
+    <path d="M365 275 Q400 245 435 275 Z" fill="#f59e0b"/>
+    <circle cx="400" cy="278" r="10" fill="#fef08a"/>
+</svg>

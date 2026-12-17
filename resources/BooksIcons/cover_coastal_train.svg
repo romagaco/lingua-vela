@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
+  <defs>
+    <linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="50%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#fde047"/>
+    </linearGradient>
+    <linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0369a1"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sunset)"/>
+    <circle cx="590" cy="240" r="68" fill="#fef08a"/>
+    <rect y="295" width="800" height="305" fill="url(#ocean)"/>
+    <!-- Sunset reflection -->
+    <ellipse cx="590" cy="330" rx="85" ry="10" fill="#fde047" opacity="0.65"/>
+    <ellipse cx="590" cy="360" rx="58" ry="7" fill="#fde047" opacity="0.45"/>
+    <!-- Coastal Viaduct Bridge -->
+    <path d="M0 395 L800 395 L800 465 L0 465 Z" fill="#334155"/>
+    <g fill="#0f172a">
+      <path d="M60 465 A55 55 0 0 1 170 465 Z"/>
+      <path d="M230 465 A55 55 0 0 1 340 465 Z"/>
+      <path d="M400 465 A55 55 0 0 1 510 465 Z"/>
+      <path d="M570 465 A55 55 0 0 1 680 465 Z"/>
+    </g>
+    <!-- Modern Passenger Train -->
+    <g transform="translate(70,315)">
+      <path d="M0 15 Q0 0 18 0 L520 0 Q575 0 600 55 L600 78 L0 78 Z" fill="#f8fafc"/>
+      <rect x="0" y="52" width="595" height="16" fill="#0ea5e9"/>
+      <g fill="#1e293b">
+        <rect x="28" y="16" width="66" height="28" rx="6"/>
+        <rect x="112" y="16" width="66" height="28" rx="6"/>
+        <rect x="196" y="16" width="66" height="28" rx="6"/>
+        <rect x="280" y="16" width="66" height="28" rx="6"/>
+        <rect x="364" y="16" width="66" height="28" rx="6"/>
+        <rect x="448" y="16" width="66" height="28" rx="6"/>
+      </g>
+      <path d="M530 14 L575 44 L530 44 Z" fill="#38bdf8"/>
+    </g>
+</svg>

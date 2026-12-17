@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
+  <defs>
+    <linearGradient id="drvSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#drvSky)"/>
+    <!-- Horizon Hills -->
+    <path d="M0 320 Q180 245 380 310 T800 295 L800 600 L0 600 Z" fill="#1e293b"/>
+    <!-- Highway Perspective -->
+    <polygon points="345,305 455,305 690,600 110,600" fill="#334155"/>
+    <line x1="400" y1="315" x2="400" y2="590" stroke="#facc15" stroke-width="10" stroke-dasharray="32 24"/>
+    <!-- Road Signs -->
+    <g transform="translate(105,155)">
+      <rect x="42" y="90" width="8" height="130" fill="#94a3b8"/>
+      <polygon points="46,10 88,52 46,94 4,52" fill="#facc15" stroke="#0f172a" stroke-width="5"/>
+      <path d="M35 64 L35 44 L54 44 M46 35 L56 44 L46 53" fill="none" stroke="#0f172a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <!-- Compass Rose -->
+    <g transform="translate(650,155)">
+      <circle cx="0" cy="0" r="56" fill="#0f172a" opacity="0.55" stroke="#bae6fd" stroke-width="3"/>
+      <polygon points="0,-42 10,0 0,42 -10,0" fill="#38bdf8"/>
+      <polygon points="-42,0 0,-10 42,0 0,10" fill="#e0f2fe"/>
+      <text x="0" y="-47" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="14" font-weight="bold">N</text>
+    </g>
+    <!-- Sleek Modern Car Silhouette -->
+    <g transform="translate(275,385)">
+      <path d="M25 65 L55 18 Q70 0 100 0 L175 0 Q205 0 220 18 L245 65 Q265 72 265 95 L265 125 L0 125 L0 95 Q0 72 25 65 Z" fill="#f8fafc"/>
+      <path d="M62 24 L208 24 L224 60 L46 60 Z" fill="#0284c7"/>
+      <rect x="20" y="78" width="46" height="18" rx="6" fill="#fde047"/>
+      <rect x="199" y="78" width="46" height="18" rx="6" fill="#fde047"/>
+      <rect x="92" y="84" width="82" height="22" rx="4" fill="#1e293b"/>
+    </g>
+</svg>

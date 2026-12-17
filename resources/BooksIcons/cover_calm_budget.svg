@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
+  <defs>
+    <linearGradient id="budBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c4a6e"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#budBg)"/>
+    <!-- Notebook Card -->
+    <rect x="130" y="105" width="320" height="390" rx="20" fill="#f8fafc"/>
+    <rect x="165" y="150" width="170" height="18" rx="6" fill="#0369a1"/>
+    <rect x="165" y="198" width="245" height="24" rx="8" fill="#e0f2fe"/>
+    <rect x="165" y="198" width="165" height="24" rx="8" fill="#10b981"/>
+    <rect x="165" y="246" width="245" height="24" rx="8" fill="#e0f2fe"/>
+    <rect x="165" y="246" width="120" height="24" rx="8" fill="#38bdf8"/>
+    <rect x="165" y="294" width="245" height="24" rx="8" fill="#e0f2fe"/>
+    <rect x="165" y="294" width="85" height="24" rx="8" fill="#f59e0b"/>
+    <circle cx="205" cy="405" r="38" fill="#dcfce7"/>
+    <path d="M188 405 L200 417 L225 390" fill="none" stroke="#16a34a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Savings Jar & Sprout -->
+    <g transform="translate(500,245)">
+      <rect x="20" y="45" width="145" height="190" rx="26" fill="#e0f2fe" opacity="0.25" stroke="#bae6fd" stroke-width="5"/>
+      <rect x="40" y="25" width="105" height="24" rx="8" fill="#f59e0b"/>
+      <ellipse cx="92" cy="195" rx="52" ry="16" fill="#fbbf24"/>
+      <ellipse cx="92" cy="175" rx="52" ry="16" fill="#f59e0b"/>
+      <ellipse cx="92" cy="155" rx="52" ry="16" fill="#fde047"/>
+      <path d="M92 145 L92 65" stroke="#4ade80" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="70" cy="88" rx="24" ry="12" transform="rotate(-30 70 88)" fill="#4ade80"/>
+      <ellipse cx="114" cy="78" rx="24" ry="12" transform="rotate(30 114 78)" fill="#22c55e"/>
+    </g>
+</svg>

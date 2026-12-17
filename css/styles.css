@@ -2502,6 +2502,110 @@ button {
   margin: 0 auto 4rem;
 }
 
+.books-filter-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.books-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.books-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.books-filter-btn:hover,
+.books-filter-btn:focus-visible {
+  border-color: var(--accent-primary);
+  transform: translateY(-1px);
+}
+
+.books-filter-btn.active {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.books-filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.45rem;
+  padding: 0.05rem 0.42rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+}
+
+.books-filter-btn.active .books-filter-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.books-progress-pill {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--accent-text);
+  border: 1px solid var(--border-subtle);
+}
+
+.book-level-badge {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+.book-level-badge.level-beginner {
+  background: #0d9488;
+}
+
+.book-level-badge.level-medium {
+  background: #d97706;
+}
+
+.book-level-badge.level-advanced {
+  background: #4338ca;
+}
+
+.story-section-heading {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent-text);
+  margin: 0.25rem 0 0.45rem;
+}
+
 .books-library {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

@@ -45,6 +45,7 @@
   const STORIES = [
     {
       id: "elena-grocery",
+      level: "beginner",
       image: "../resources/BooksIcons/Elena_grocery_store.webp",
       imageAlt: {
         es: "Elena con delantal verde acomodando naranjas, manzanas y plátanos en una tienda de comestibles luminosa.",
@@ -129,6 +130,7 @@
     },
     {
       id: "girl-and-cat",
+      level: "beginner",
       image: "../resources/BooksIcons/girlcat.webp",
       imageAlt: {
         es: "Una niña con gafas dibujando en su escritorio junto a su gato blanco de ojos verdes y dibujos de gatos en la pared.",
@@ -213,6 +215,7 @@
     },
     {
       id: "weekend-hobbies",
+      level: "beginner",
       image: "../resources/BooksIcons/hobbies.webp",
       imageAlt: {
         es: "Tres escenas de pasatiempos: leer un libro de aventuras en la cama, jugar videojuegos en línea con amigos y cocinar pasta el domingo.",
@@ -293,6 +296,7 @@
     },
     {
       id: "max-the-dog",
+      level: "beginner",
       image: "../resources/BooksIcons/max%20the%20dog.webp",
       imageAlt: {
         es: "Max, un cachorro marrón con collar azul y una pelota roja en el hocico, jugando con otros perros en un parque soleado.",
@@ -375,10 +379,40 @@
         },
       ],
     },
+    ...(Array.isArray(window.LINGUAVELA_BEGINNER_BOOKS)
+      ? window.LINGUAVELA_BEGINNER_BOOKS
+      : []),
+    ...(Array.isArray(window.LINGUAVELA_MEDIUM_BOOKS)
+      ? window.LINGUAVELA_MEDIUM_BOOKS
+      : []),
     ...(Array.isArray(window.LINGUAVELA_EXTENDED_BOOKS)
-      ? window.LINGUAVELA_EXTENDED_BOOKS
+      ? window.LINGUAVELA_EXTENDED_BOOKS.map((b) => ({ level: "advanced", ...b }))
+      : []),
+    ...(Array.isArray(window.LINGUAVELA_ADVANCED_BOOKS)
+      ? window.LINGUAVELA_ADVANCED_BOOKS
       : []),
   ];
+
+  const LEVEL_META = {
+    beginner: {
+      es: "Principiante",
+      en: "Beginner",
+      eyebrowEs: "LECTURA PRINCIPIANTE • A0–A1",
+      eyebrowEn: "BEGINNER READING • A0–A1",
+    },
+    medium: {
+      es: "Intermedio",
+      en: "Medium",
+      eyebrowEs: "LECTURA INTERMEDIA • B1–B2",
+      eyebrowEn: "MEDIUM READING • B1–B2",
+    },
+    advanced: {
+      es: "Avanzado",
+      en: "Advanced",
+      eyebrowEs: "LIBRO COMPLETO • PRÁCTICA AVANZADA EN INGLÉS",
+      eyebrowEn: "FULL BOOK • ADVANCED ENGLISH PRACTICE",
+    },
+  };
 
   /* ==========================================================================
      Markdown Renderer & Plain-Text Helper (for full-length books)
@@ -393,7 +427,9 @@
   }
 
   function formatInlineMarkdown(str) {
-    return escapeHtml(str).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    return escapeHtml(str)
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*(.+?)\*/g, "<em>$1</em>");
   }
 
   function parseBookMarkdown(markdown, storyId) {
@@ -432,6 +468,7 @@
       return story.markdown
         .replace(/^#{1,4}\s+/gm, "")
         .replace(/\*\*(.+?)\*\*/g, "$1")
+        .replace(/\*(.+?)\*/g, "$1")
         .replace(/\s+/g, " ")
         .trim();
     }
@@ -443,6 +480,7 @@
      ========================================================================== */
 
   let activeStoryId = STORIES[0].id;
+  let activeFilter = "all"; // "all" | "beginner" | "medium" | "advanced"
   let showSpanish = false;
   const quizAnswers = {}; // { [storyId]: { [qIndex]: { value, correct } } }
 
@@ -468,17 +506,62 @@
      Rendering
      ========================================================================== */
 
+  function renderFilterBar() {
+    const done = loadCompleted();
+    const counts = {
+      all: STORIES.length,
+      beginner: STORIES.filter((s) => s.level === "beginner").length,
+      medium: STORIES.filter((s) => s.level === "medium").length,
+      advanced: STORIES.filter((s) => s.level === "advanced").length,
+    };
+    const totalDone = STORIES.filter((s) => done[s.id]).length;
+    const tabs = [
+      { id: "all", label: L("Todos", "All"), count: counts.all },
+      { id: "beginner", label: L("Principiante", "Beginner"), count: counts.beginner },
+      { id: "medium", label: L("Intermedio", "Medium"), count: counts.medium },
+      { id: "advanced", label: L("Avanzado", "Advanced"), count: counts.advanced },
+    ];
+
+    return `
+      <div class="books-filter-wrap">
+        <div class="books-filter-bar" role="tablist" aria-label="${L("Filtrar libros por nivel", "Filter books by level")}">
+          ${tabs
+            .map(
+              (t) => `
+            <button type="button" role="tab" class="books-filter-btn ${activeFilter === t.id ? "active" : ""}" data-filter-level="${t.id}" aria-selected="${activeFilter === t.id}">
+              <span>${t.label}</span>
+              <span class="books-filter-count">${t.count}</span>
+            </button>`
+            )
+            .join("")}
+        </div>
+        <span class="books-progress-pill" aria-live="polite">
+          📚 ${L("Completados", "Completed")}: ${totalDone} / ${STORIES.length}
+        </span>
+      </div>
+    `;
+  }
+
   function renderLibraryCards() {
     const done = loadCompleted();
+    const visibleStories =
+      activeFilter === "all"
+        ? STORIES
+        : STORIES.filter((s) => s.level === activeFilter);
+
     return `
+      ${renderFilterBar()}
       <section class="books-library" aria-label="${L("Colección de historias", "Story collection")}">
-        ${STORIES.map((s) => {
+        ${visibleStories.map((s) => {
           const isActive = s.id === activeStoryId;
           const isDone = Boolean(done[s.id]);
+          const lvl = s.level || "beginner";
+          const lvlMeta = LEVEL_META[lvl] || LEVEL_META.beginner;
           return `
             <button type="button" class="book-card ${isActive ? "active" : ""}" data-select-story="${s.id}" aria-pressed="${isActive}">
               <div class="book-cover-wrap">
                 <img src="${s.image}" alt="${s.imageAlt[lang()]}" class="book-cover-img" loading="lazy" />
+                <span class="book-level-badge level-${lvl}">${lvlMeta[lang()]}</span>
                 ${isDone ? `<span class="book-done-badge">✓ ${L("Completada", "Completed")}</span>` : ""}
               </div>
               <div class="book-card-body">
@@ -523,6 +606,7 @@
         .map(
           (p) => `
           <div class="story-paragraph-block">
+            ${p.heading ? `<h3 class="story-section-heading">${escapeHtml(p.heading)}</h3>` : ""}
             <p class="story-en">${p.en}</p>
             ${showSpanish ? `<p class="story-es">${p.es}</p>` : ""}
           </div>`
@@ -585,11 +669,10 @@
           </div>
 
           <div class="story-header-info">
-            <span class="card-eyebrow">${
-              story.isLongBook
-                ? L("LIBRO COMPLETO • PRÁCTICA AVANZADA EN INGLÉS", "FULL BLOG BOOK • ADVANCED ENGLISH PRACTICE")
-                : L("LECTURA EXTENSA • SIN NIVELES", "EXTENSIVE READING • ALL LEVELS")
-            }</span>
+            <span class="card-eyebrow">${(() => {
+              const lvlMeta = LEVEL_META[story.level || (story.isLongBook ? "advanced" : "beginner")] || LEVEL_META.beginner;
+              return lang() === "es" ? lvlMeta.eyebrowEs : lvlMeta.eyebrowEn;
+            })()}</span>
             <h2 id="active-story-title" class="theory-title">${story.title[lang()]}</h2>
             <p class="theory-explanation">${story.subtitle[lang()]}</p>
 
@@ -652,6 +735,21 @@
      ========================================================================== */
 
   root.addEventListener("click", (event) => {
+    const filterBtn = event.target.closest("[data-filter-level]");
+    if (filterBtn) {
+      activeFilter = filterBtn.dataset.filterLevel;
+      const visible =
+        activeFilter === "all"
+          ? STORIES
+          : STORIES.filter((s) => s.level === activeFilter);
+      if (visible.length && !visible.some((s) => s.id === activeStoryId)) {
+        stopSpeech();
+        activeStoryId = visible[0].id;
+      }
+      render();
+      return;
+    }
+
     const selectBtn = event.target.closest("[data-select-story]");
     if (selectBtn) {
       stopSpeech();

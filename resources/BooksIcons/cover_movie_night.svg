@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
+  <defs>
+    <linearGradient id="nightRoom" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+    <radialGradient id="tvGlow" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#nightRoom)"/>
+    <rect width="800" height="600" fill="url(#tvGlow)"/>
+    <!-- Stars outside window -->
+    <rect x="70" y="75" width="135" height="160" rx="12" fill="#0f172a" stroke="#6366f1" stroke-width="6"/>
+    <circle cx="115" cy="120" r="16" fill="#fef08a"/>
+    <circle cx="165" cy="108" r="3" fill="#fff"/><circle cx="155" cy="165" r="3" fill="#fff"/><circle cx="105" cy="185" r="2.5" fill="#fff"/>
+    <!-- Glowing TV Screen -->
+    <rect x="260" y="95" width="380" height="225" rx="18" fill="#0f172a" stroke="#94a3b8" stroke-width="6"/>
+    <rect x="278" y="113" width="344" height="189" rx="8" fill="#0284c7"/>
+    <polygon points="425,172 425,242 485,207" fill="#fef08a"/>
+    <!-- Cozy Sofa -->
+    <rect x="130" y="390" width="540" height="145" rx="28" fill="#b45309"/>
+    <rect x="155" y="425" width="490" height="90" rx="20" fill="#d97706"/>
+    <!-- Popcorn Bucket -->
+    <g transform="translate(275,380)">
+      <polygon points="10,40 70,40 62,112 18,112" fill="#ef4444"/>
+      <rect x="26" y="40" width="12" height="72" fill="#ffffff"/>
+      <rect x="48" y="40" width="12" height="72" fill="#ffffff"/>
+      <circle cx="24" cy="34" r="14" fill="#fef08a"/>
+      <circle cx="42" cy="28" r="16" fill="#fde047"/>
+      <circle cx="58" cy="35" r="13" fill="#fef08a"/>
+    </g>
+    <!-- Pizza Box -->
+    <g transform="translate(430,425)">
+      <rect x="0" y="25" width="125" height="65" rx="8" fill="#f59e0b"/>
+      <polygon points="62,34 102,78 22,78" fill="#facc15" stroke="#b45309" stroke-width="4"/>
+      <circle cx="55" cy="60" r="6" fill="#dc2626"/>
+      <circle cx="72" cy="68" r="6" fill="#dc2626"/>
+      <circle cx="63" cy="50" r="5" fill="#dc2626"/>
+    </g>
+</svg>

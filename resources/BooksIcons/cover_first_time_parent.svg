@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
+  <defs>
+    <linearGradient id="parBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#3b0764"/>
+    </linearGradient>
+    <radialGradient id="warmHeart" cx="50%" cy="55%" r="45%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#3b0764" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#parBg)"/>
+    <rect width="800" height="600" fill="url(#warmHeart)"/>
+    <!-- Crescent Moon & Stars -->
+    <path d="M585 110 A55 55 0 1 0 655 180 A42 42 0 1 1 585 110 Z" fill="#fef08a"/>
+    <g fill="#fde68a">
+      <circle cx="170" cy="120" r="5"/><circle cx="240" cy="95" r="4"/><circle cx="460" cy="105" r="6"/>
+      <circle cx="670" cy="240" r="4"/><circle cx="145" cy="240" r="4"/>
+    </g>
+    <!-- Baby Mobile -->
+    <line x1="400" y1="75" x2="400" y2="155" stroke="#cbd5e1" stroke-width="4"/>
+    <line x1="295" y1="155" x2="505" y2="155" stroke="#fde68a" stroke-width="5" stroke-linecap="round"/>
+    <line x1="315" y1="155" x2="315" y2="215" stroke="#cbd5e1" stroke-width="2"/>
+    <line x1="400" y1="155" x2="400" y2="230" stroke="#cbd5e1" stroke-width="2"/>
+    <line x1="485" y1="155" x2="485" y2="215" stroke="#cbd5e1" stroke-width="2"/>
+    <circle cx="315" cy="228" r="15" fill="#f472b6"/>
+    <polygon points="400,220 407,236 424,236 410,246 415,262 400,252 385,262 390,246 376,236 393,236" fill="#fde047"/>
+    <circle cx="485" cy="228" r="15" fill="#38bdf8"/>
+    <!-- Wooden Crib Silhouette -->
+    <g transform="translate(215,310)">
+      <rect x="0" y="0" width="370" height="185" rx="16" fill="none" stroke="#f59e0b" stroke-width="12"/>
+      <g stroke="#fbbf24" stroke-width="9">
+        <line x1="55" y1="12" x2="55" y2="173"/><line x1="115" y1="12" x2="115" y2="173"/>
+        <line x1="185" y1="12" x2="185" y2="173"/><line x1="255" y1="12" x2="255" y2="173"/>
+        <line x1="315" y1="12" x2="315" y2="173"/>
+      </g>
+      <rect x="8" y="138" width="354" height="40" rx="8" fill="#fef3c7"/>
+    </g>
+    <!-- Protective Heart -->
+    <path d="M400 410 C370 385 335 405 352 435 C365 456 400 478 400 478 C400 478 435 456 448 435 C465 405 430 385 400 410 Z" fill="#f43f5e" opacity="0.9"/>
+</svg>

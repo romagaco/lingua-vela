@@ -28,8 +28,11 @@ Goal: make language learning accessible and easy to contribute to.
 │   ├── lesson-a1.js … lesson-c2.js # Lesson curriculum modules (Levels 2–7, A1–C2)
 │   ├── level-sections-data.js # Data for 3 extra sections per level (Reading, Expressions/False Friends, Roleplay)
 │   ├── level-sections.js    # Interactive renderer for the 3 extra sections on all 7 levels
-│   ├── books.js             # Books reader logic (illustrated stories + long-form Markdown books)
-│   ├── books-extended.js    # Full-length books data & 20 comprehension questions each
+│   ├── books.js             # Books reader logic (23 stories & full-length books with level filter)
+│   ├── books-beginner.js    # 5 Beginner (A0–A1) illustrated readings & comprehension questions
+│   ├── books-medium.js      # 5 Medium (B1–B2) structured readings & comprehension questions
+│   ├── books-extended.js    # 4 Advanced full-length books data & 20 comprehension questions each
+│   ├── books-advanced.js    # 5 Advanced (C1–C2) full-length books (Austrian Economics, Driving, Dan Martell, AI, First-Time Parenting)
 │   ├── practice-extra.js    # Dedicated Extra Practice Bank renderer (Grammar & Vocabulary)
 │   ├── practice-extra-grammar.js # 70 extra Grammar exercises (10 per level, a0–c2)
 │   ├── practice-extra-vocab.js   # 70 extra Vocabulary exercises (10 per level, a0–c2)
